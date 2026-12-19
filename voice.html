@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HB China Cars — رسالة صوتية</title><link rel="icon" href="hb-logo.webp">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#000;color:#fff;padding:24px 18px;text-align:center}
+img{width:96px;height:96px;border-radius:22px;border:3px solid #d4af37;object-fit:cover}
+h1{font-size:26px}h1 span{color:#d4af37}input,textarea{width:100%;max-width:420px;display:block;margin:12px auto;padding:15px;border-radius:14px;border:1.5px solid #554a32;background:#141311;color:#fff;font-size:17px}
+button{width:100%;max-width:420px;padding:17px;border:0;border-radius:16px;font-size:20px;font-weight:800;margin:10px auto;display:block;cursor:pointer}
+#rec{background:linear-gradient(180deg,#f3d97b,#d4af37);color:#000}#send{background:#1faa55;color:#fff;display:none}
+#status{color:#f3d97b;font-size:17px;min-height:26px}audio{width:100%;max-width:420px;display:none;margin:10px auto}
+a{color:#d4af37;font-weight:700}</style></head><body>
+<img src="hb-logo.webp" alt="HB China Cars"><h1>HB <span>China Cars</span></h1>
+<p>سجل رسالتك الصوتية وابعتها، توصل للفريق في التطبيق.</p>
+<input id="name" placeholder="الاسم الكامل"><input id="phone" placeholder="رقم الهاتف" inputmode="tel">
+<textarea id="text" placeholder="اكتب سؤالك هنا... (اختياري)"></textarea>
+<div id="status"></div><audio id="play" controls></audio>
+<button id="rec" type="button">🎙️ ابدأ التسجيل</button>
+<button id="send" type="button">ابعث الصوت للفريق</button>
+<p><a href="https://hbchinacars.github.io/hb-china-cars/">رجوع لمصلحة الزبائن</a></p>
+<script>
+var q=new URLSearchParams(location.search);
+['name','phone','text'].forEach(function(k){if(q.get(k))document.getElementById(k).value=q.get(k);});
+var rec=null,chunks=[],blob=null,stream=null;
+var recBtn=document.getElementById('rec'),sendBtn=document.getElementById('send'),st=document.getElementById('status');
+recBtn.onclick=function(){
+ if(rec&&rec.state==='recording'){rec.stop();return;}
+ if(!navigator.mediaDevices||!window.MediaRecorder){st.textContent='المتصفح ما يدعمش التسجيل، جرّب Safari ولا Chrome.';return;}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+  stream=s;chunks=[];rec=new MediaRecorder(s);
+  rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data);};
+  rec.onstop=function(){stream.getTracks().forEach(function(t){t.stop();});
+   blob=new Blob(chunks,{type:rec.mimeType||'audio/mp4'});
+   var p=document.getElementById('play');p.src=URL.createObjectURL(blob);p.style.display='block';
+   recBtn.textContent='🎙️ عاود التسجيل';sendBtn.style.display='block';st.textContent='سمع صوتك، وإذا مليح اضغط ابعث.';};
+  rec.start();recBtn.textContent='⏹️ وقف التسجيل';st.textContent='🎙️ راني نسجل… اهدر دروك.';
+ }).catch(function(){st.textContent='لازم تسمح بالميكروفون باه تسجل.';});
+};
+sendBtn.onclick=function(){
+ var name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim();
+ if(!name||!phone){st.textContent='اكتب الاسم ورقم الهاتف أولًا.';return;}
+ if(!blob){st.textContent='سجل الصوت أولًا.';return;}
+ sendBtn.disabled=true;st.textContent='راهو يتبعث…';
+ var r=new FileReader();r.onload=function(){
+  var fd=new FormData();fd.append('action','voice');fd.append('name',name);fd.append('phone',phone);
+  fd.append('text',document.getElementById('text').value.trim());
+  fd.append('mimeType',blob.type||'audio/mp4');
+  fd.append('base64',String(r.result).split(',')[1]||'');
+  fetch('https://script.google.com/macros/s/AKfycbx6DRaliyyU3LVWAEfnT0l8Z5MN5ULIS-EiTLs9M8Oagf84o0Lz5sTRA2PWEBNgsK4c/exec',{method:'POST',mode:'no-cors',body:fd})
+  .then(function(){st.textContent='✅ وصل صوتك للفريق، شكرًا.';sendBtn.style.display='none';})
+  .catch(function(){st.textContent='ما تبعثش، عاود جرّب.';sendBtn.disabled=false;});
+ };r.readAsDataURL(blob);
+};
+</script></body></html>

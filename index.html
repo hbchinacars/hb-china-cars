@@ -411,6 +411,38 @@
     .fiche-sheet{box-shadow:none;max-width:none;border-radius:0}
   }
   .car-thumb-wide{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block;margin-bottom:10px}
+  .avail-photo{width:100%;aspect-ratio:4/3;object-fit:contain;background:#111;border-radius:16px;display:block;margin-bottom:10px;cursor:pointer}
+  .avail-gallery{position:relative;background:#111;border-radius:16px;overflow:hidden;margin-bottom:12px;touch-action:pan-y}
+  .avail-gallery img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:#111}
+  .avail-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:24px;cursor:pointer;z-index:2}
+  .avail-prev{inset-inline-start:8px}.avail-next{inset-inline-end:8px}
+  .avail-count{position:absolute;bottom:10px;inset-inline-end:10px;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;z-index:2}
+  .avail-dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0 12px}
+  .avail-dot{width:9px;height:9px;border-radius:50%;border:0;background:#888;cursor:pointer;padding:0}
+  .avail-dot.on{background:#d4af37;width:22px;border-radius:99px}
+  .avail-back{margin-bottom:12px}
+  /* واجهة الإعلانات كيما واد كنيس: فلاتر لفوق، بطاقات بيضاء نظيفة */
+  .avail-wrap{background:#f2f2f2;border-radius:16px;padding:10px;margin-top:12px}
+  .avail-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:10px}
+  @media(min-width:760px){.avail-filters{grid-template-columns:repeat(4,1fr)}}
+  .avail-filters label{font-size:12px;font-weight:700;color:#555;display:block;margin-bottom:3px}
+  .avail-filters select,.avail-filters input{width:100%;padding:10px 8px;border:1px solid #ccc;border-radius:8px;background:#fff;color:#222;font-size:14px;box-sizing:border-box}
+  .avail-filter-wide{grid-column:1/-1}
+  .avail-count-line{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 2px 0;color:#333;font-size:14px;font-weight:700}
+  .avail-reset{border:1px solid #d4af37;background:#fff;color:#8a6d1a;border-radius:99px;padding:6px 14px;font-weight:800;cursor:pointer;font-size:13px}
+  .avail-empty{background:#fff;border:1px dashed #bbb;border-radius:12px;padding:22px 12px;text-align:center;color:#666;margin-top:10px}
+  .avail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  @media(min-width:760px){.avail-grid{grid-template-columns:repeat(3,1fr)}}
+  .avail-card{background:#fff;border:1px solid #e3e3e3;border-radius:12px;overflow:hidden;cursor:pointer;padding:0;box-shadow:0 1px 4px rgba(0,0,0,.08);color:#222}
+  .avail-card:active{transform:scale(.98)}
+  .avail-card .avail-photo{margin-bottom:0;border-radius:0}
+  .avail-card .avail-nophoto{margin-bottom:0;border-radius:0;background:#e9e9e9}
+  .avail-card-body{padding:8px 10px 10px}
+  .avail-card h3{font-size:15px;line-height:1.35;margin:2px 0 4px;min-height:40px;color:#222}
+  .avail-card .client-price{font-size:18px;font-weight:900;color:#0a8a3c}
+  .avail-meta{font-size:12.5px;color:#666;line-height:1.6;margin:2px 0}
+  .avail-card .hint{font-size:12px;color:#777;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .avail-nophoto{width:100%;aspect-ratio:4/3;background:#111;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:40px;margin-bottom:8px}
 
 
   .place-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0 14px}
@@ -3818,7 +3850,7 @@ function clientSetLang(lang) {
   try { localStorage.setItem('hb-client-lang', lang); } catch (e) {}
   renderClient();
 }
-function clientSetTab(tab) { CLIENT.tab = tab; renderClient(); window.scrollTo(0, 0); }
+function clientSetTab(tab) { CLIENT.tab = tab; CLIENT.availDetail = null; renderClient(); window.scrollTo(0, 0); }
 function clientLangHtml() {
   return '<div class="client-lang">' +
     [['dz', 'الدارجة'], ['fr', 'Français'], ['en', 'English']].map(function (l) {
@@ -5814,6 +5846,217 @@ function clientLoadAvailable() {
     if (CLIENT.tab === 'weekly') renderClient();
   });
 }
+function clientAvailPhotos(c) {
+  var list = (c.photos && c.photos.length) ? c.photos.slice()
+    : (c.photo ? [c.photo] : []);
+  return list.filter(function (u, i) { return u && list.indexOf(u) === i; })
+    .slice(0, 15);
+}
+function clientOpenAvail(i) {
+  CLIENT.availScroll = window.scrollY || 0;
+  CLIENT.availDetail = i;
+  CLIENT.availPhoto = 0;
+  renderClient();
+  window.scrollTo(0, 0);
+}
+function clientCloseAvail() {
+  CLIENT.availDetail = null;
+  renderClient();
+  window.scrollTo(0, CLIENT.availScroll || 0);
+}
+function clientAvailGo(d) {
+  var cars = (CLIENT.available && CLIENT.available.cars) || [];
+  var c = cars[CLIENT.availDetail];
+  if (!c) return;
+  var n = clientAvailPhotos(c).length;
+  if (n < 2) return;
+  CLIENT.availPhoto = ((CLIENT.availPhoto || 0) + d + n) % n;
+  renderClient();
+}
+function clientAvailSet(i) {
+  CLIENT.availPhoto = i;
+  renderClient();
+}
+function clientAvailTouchStart(e) {
+  CLIENT.availTouchX = e.changedTouches[0].clientX;
+}
+function clientAvailTouchEnd(e) {
+  if (CLIENT.availTouchX == null) return;
+  var dx = e.changedTouches[0].clientX - CLIENT.availTouchX;
+  CLIENT.availTouchX = null;
+  if (Math.abs(dx) < 40) return;
+  // السحب لليسار = الصورة الجاية، لليمين = اللي قبلها
+  clientAvailGo(dx < 0 ? 1 : -1);
+}
+function clientAvailDetailHtml(c, wa) {
+  var title = c.model + (c.trim ? ' ' + c.trim : '') +
+    (c.year ? ' ' + c.year : '');
+  var photos = clientAvailPhotos(c);
+  var idx = Math.min(CLIENT.availPhoto || 0, Math.max(photos.length - 1, 0));
+  var msg = 'مرحبا، نحوس نسأل على هاد السيارة المتوفرة عندكم في الصين: ' +
+    title + (c.vin ? ' — VIN: ' + c.vin : '');
+  var html = '<div class="card">' +
+    '<button class="tool-btn alt avail-back" type="button" ' +
+    'onclick="clientCloseAvail()">⬅️ رجوع للسيارات المتوفرة</button>' +
+    '<h2>🚗 ' + esc(title) + '</h2>' +
+    '<span class="client-badge">📍 ' + ct('availInChina') + '</span>';
+  if (photos.length) {
+    html += '<div class="avail-gallery" ' +
+      'ontouchstart="clientAvailTouchStart(event)" ' +
+      'ontouchend="clientAvailTouchEnd(event)">' +
+      '<img loading="eager" decoding="async" referrerpolicy="no-referrer" ' +
+      'onerror="clientImgRetry(this)" src="' +
+      esc(clientImgSized(photos[idx], 960)) + '" alt="' + esc(title) + '">';
+    if (photos.length > 1) {
+      html += '<button class="avail-nav avail-prev" type="button" ' +
+        'aria-label="الصورة اللي قبلها" onclick="clientAvailGo(-1)">›</button>' +
+        '<button class="avail-nav avail-next" type="button" ' +
+        'aria-label="الصورة الجاية" onclick="clientAvailGo(1)">‹</button>' +
+        '<span class="avail-count">' + (idx + 1) + ' / ' + photos.length +
+        '</span>';
+    }
+    html += '</div>';
+    if (photos.length > 1) {
+      html += '<div class="avail-dots">' + photos.map(function (p, i) {
+        return '<button class="avail-dot' + (i === idx ? ' on' : '') +
+          '" type="button" aria-label="صورة ' + (i + 1) +
+          '" onclick="clientAvailSet(' + i + ')"></button>';
+      }).join('') + '</div>' +
+      '<p class="hint">حرّك الصورة لليمين ولا لليسار باه تبدل</p>';
+    }
+  }
+  html += '<div class="client-price">' +
+    (c.price ? fmtNum(c.price) + ' ' + ct('dzd')
+             : ct('priceOnRequest')) + '</div>';
+  var rows = [
+    ['الموديل', c.model], ['السنة', c.year], ['الفينيسيون', c.trim],
+    ['جديدة / مستعملة', c.kind], ['علبة السرعة', c.gearbox],
+    ['الكيلومترات', clientAvailMileage(c)
+      ? fmtNum(clientAvailMileage(c)) + ' كم' : ''],
+    ['المحرك', clientAvailEngine(c)],
+    ['الحالة', c.note], ['وين راهي', ct('availInChina')],
+    ['VIN', c.vin]
+  ];
+  html += rows.filter(function (r) { return r[1]; }).map(function (r) {
+    return '<div class="kv"><span class="k">' + esc(r[0]) +
+      '</span><span class="v">' + esc(r[1]) + '</span></div>';
+  }).join('');
+  html += '<a class="btn btn-save" target="_blank" rel="noopener" ' +
+    'style="display:block;text-align:center;text-decoration:none;margin-top:14px" ' +
+    'href="https://wa.me/' + esc(wa) + '?text=' +
+    encodeURIComponent(msg) + '">' + ct('availAsk') + '</a></div>';
+  return html;
+}
+function clientAvailMileage(c) {
+  if (c.mileage) return Number(c.mileage) || 0;
+  var m = String(c.note || '').match(/عداد\s*([\d,]+)/);
+  return m ? Number(m[1].replace(/,/g, '')) || 0 : 0;
+}
+function clientAvailEngine(c) {
+  if (c.engine) return c.engine;
+  var m = String(c.note || '').match(/(\d\.\dT?)\s*(بنزين|ديزل|هجين|كهرباء)/);
+  return m ? m[1] + ' ' + m[2] : '';
+}
+function clientAvailFilterState() {
+  if (!CLIENT.availFilters) CLIENT.availFilters = {
+    q: '', model: '', year: '', km: '', engine: '', kind: '',
+    priceMax: '', sort: '' };
+  return CLIENT.availFilters;
+}
+function clientAvailSetFilter(k, v) {
+  clientAvailFilterState()[k] = v;
+  CLIENT.availDetail = null;
+  renderClient();
+}
+function clientAvailResetFilters() {
+  CLIENT.availFilters = null;
+  CLIENT.availDetail = null;
+  renderClient();
+}
+function clientAvailFiltered(cars) {
+  var f = clientAvailFilterState();
+  var out = cars.map(function (c, i) { return { c: c, i: i }; })
+    .filter(function (x) {
+      var c = x.c, km = clientAvailMileage(c);
+      if (f.q && (c.model + ' ' + (c.trim || '') + ' ' + (c.year || ''))
+          .toLowerCase().indexOf(f.q.toLowerCase()) === -1) return false;
+      if (f.model && c.model !== f.model) return false;
+      if (f.year && String(c.year) !== String(f.year)) return false;
+      if (f.engine && clientAvailEngine(c) !== f.engine) return false;
+      if (f.kind && c.kind !== f.kind) return false;
+      if (f.priceMax && !(c.price && c.price <= Number(f.priceMax)))
+        return false;
+      if (f.km) {
+        if (!km) return false;
+        if (f.km === 'lt50' && !(km < 50000)) return false;
+        if (f.km === '50-80' && !(km >= 50000 && km <= 80000)) return false;
+        if (f.km === 'gt80' && !(km > 80000)) return false;
+      }
+      return true;
+    });
+  if (f.sort === 'cheap') out.sort(function (a, b) {
+    return (a.c.price || 9e15) - (b.c.price || 9e15); });
+  if (f.sort === 'expensive') out.sort(function (a, b) {
+    return (b.c.price || 0) - (a.c.price || 0); });
+  if (f.sort === 'newest') out.sort(function (a, b) {
+    return (Number(b.c.year) || 0) - (Number(a.c.year) || 0); });
+  if (f.sort === 'lowkm') out.sort(function (a, b) {
+    return (clientAvailMileage(a.c) || 9e9) -
+      (clientAvailMileage(b.c) || 9e9); });
+  return out;
+}
+function clientAvailSelect(label, key, value, options) {
+  return '<div><label>' + esc(label) + '</label>' +
+    '<select onchange="clientAvailSetFilter(\'' + key +
+    '\',this.value)">' + options.map(function (o) {
+      return '<option value="' + esc(o[0]) + '"' +
+        (String(value) === String(o[0]) ? ' selected' : '') + '>' +
+        esc(o[1]) + '</option>';
+    }).join('') + '</select></div>';
+}
+function clientAvailFiltersHtml(cars, shown) {
+  var f = clientAvailFilterState();
+  function uniq(vals) {
+    return vals.filter(function (v, i) {
+      return v && vals.indexOf(v) === i; });
+  }
+  var models = uniq(cars.map(function (c) { return c.model; }));
+  var years = uniq(cars.map(function (c) { return String(c.year || ''); }))
+    .sort().reverse();
+  var engines = uniq(cars.map(clientAvailEngine));
+  var kinds = uniq(cars.map(function (c) { return c.kind; }));
+  var prices = uniq(cars.map(function (c) {
+    return c.price ? String(c.price) : ''; }))
+    .sort(function (a, b) { return Number(a) - Number(b); });
+  var html = '<div class="avail-filters">' +
+    '<div class="avail-filter-wide"><label>🔎 حوّس</label>' +
+    '<input type="search" placeholder="الموديل…" value="' + esc(f.q) +
+    '" oninput="clientAvailSetFilter(\'q\',this.value)"></div>' +
+    clientAvailSelect('الموديل', 'model', f.model,
+      [['', 'الكل']].concat(models.map(function (m) { return [m, m]; }))) +
+    clientAvailSelect('السنة', 'year', f.year,
+      [['', 'الكل']].concat(years.map(function (y) { return [y, y]; }))) +
+    clientAvailSelect('الكيلومترات', 'km', f.km,
+      [['', 'الكل'], ['lt50', 'أقل من 50 ألف'],
+       ['50-80', 'من 50 حتى 80 ألف'], ['gt80', 'أكثر من 80 ألف']]) +
+    clientAvailSelect('المحرك', 'engine', f.engine,
+      [['', 'الكل']].concat(engines.map(function (e) { return [e, e]; }))) +
+    clientAvailSelect('الحالة', 'kind', f.kind,
+      [['', 'الكل']].concat(kinds.map(function (k) { return [k, k]; }))) +
+    clientAvailSelect('السعر حتى', 'priceMax', f.priceMax,
+      [['', 'الكل']].concat(prices.map(function (pr) {
+        return [pr, fmtNum(Number(pr)) + ' ' + ct('dzd')]; }))) +
+    clientAvailSelect('الترتيب', 'sort', f.sort,
+      [['', 'الافتراضي'], ['cheap', 'الأرخص أولا'],
+       ['expensive', 'الأغلى أولا'], ['newest', 'الأحدث سنة'],
+       ['lowkm', 'الأقل كيلومترات']]) +
+    '</div>' +
+    '<div class="avail-count-line"><span>🚗 ' + shown + ' / ' +
+    cars.length + ' سيارة</span>' +
+    '<button class="avail-reset" type="button" ' +
+    'onclick="clientAvailResetFilters()">نحي الفلاتر</button></div>';
+  return html;
+}
 function clientWeeklyHtml() {
   if (!CLIENT.available) {
     clientLoadAvailable();
@@ -5825,33 +6068,52 @@ function clientWeeklyHtml() {
   var wa = ((CLIENT.available.whatsapp || [])[0]) ||
     ((CLIENT.catalog && CLIENT.catalog.whatsapp) || [])[0] ||
     '213560156005';
+  if (CLIENT.availDetail != null && cars[CLIENT.availDetail]) {
+    var detail = clientAvailDetailHtml(cars[CLIENT.availDetail], wa);
+    if (CLIENT.catalog) detail += clientCustomsHtml();
+    return detail + clientWhatsappHtml();
+  }
   var html = '<div class="card"><h2>🎁 ' + ct('weekly') + '</h2>' +
     (text ? '<p>' + esc(text) + '</p>' : '');
   if (!cars.length) {
     html += '<p class="hint">' + ct('weeklyNone') + '</p>';
   } else {
-    html += cars.map(function (c) {
+    var shownCars = clientAvailFiltered(cars);
+    html += '<div class="avail-wrap">' +
+      clientAvailFiltersHtml(cars, shownCars.length);
+    if (!shownCars.length) {
+      html += '<div class="avail-empty">ما كاش سيارة بهاد الفلاتر، ' +
+        'بدل ولا نحي الفلاتر</div>';
+    }
+    html += '<div class="avail-grid">' + shownCars.map(function (x) {
+      var c = x.c, i = x.i;
       var title = c.model + (c.trim ? ' ' + c.trim : '') +
         (c.year ? ' ' + c.year : '');
+      var photos = clientAvailPhotos(c);
       var msg = 'مرحبا، نحوس نسأل على هاد السيارة المتوفرة عندكم في الصين: ' +
         title + (c.vin ? ' — VIN: ' + c.vin : '');
-      return '<div class="car-card">' +
-        (c.photo
-          ? '<img class="car-thumb-wide" loading="lazy" decoding="async" ' +
-            'referrerpolicy="no-referrer" onerror="clientImgRetry(this)" src="' +
-            esc(clientImgSized(c.photo, 640)) + '" alt="' + esc(c.model) + '">'
-          : '') +
-        '<h3>🚗 ' + esc(title) + '</h3>' +
-        '<span class="client-badge">📍 ' + ct('availInChina') + '</span>' +
-        (c.note ? '<p class="hint">' + esc(c.note) + '</p>' : '') +
+      return '<div class="avail-card" onclick="clientOpenAvail(' + i + ')">' +
+        (photos.length
+          ? '<img class="avail-photo" loading="lazy" decoding="async" ' +
+            'referrerpolicy="no-referrer" onerror="clientImgRetry(this)" ' +
+            'onclick="clientOpenAvail(' + i + ')" src="' +
+            esc(clientImgSized(photos[0], 800)) + '" alt="' +
+            esc(c.model) + '">'
+          : '<div class="avail-nophoto">🚗</div>') +
+        '<div class="avail-card-body">' +
         '<div class="client-price">' +
         (c.price ? fmtNum(c.price) + ' ' + ct('dzd')
                  : ct('priceOnRequest')) + '</div>' +
-        '<a class="btn btn-save" target="_blank" rel="noopener" ' +
-        'style="display:block;text-align:center;text-decoration:none" ' +
-        'href="https://wa.me/' + esc(wa) + '?text=' +
-        encodeURIComponent(msg) + '">' + ct('availAsk') + '</a></div>';
-    }).join('');
+        '<h3>' + esc(title) + '</h3>' +
+        '<p class="avail-meta">' + esc([
+          c.year, clientAvailMileage(c)
+            ? fmtNum(clientAvailMileage(c)) + ' كم' : '',
+          clientAvailEngine(c), c.gearbox, c.kind
+        ].filter(Boolean).join(' • ')) + '</p>' +
+        '<span class="client-badge">📍 ' + ct('availInChina') + '</span>' +
+        (c.note ? '<p class="hint">' + esc(c.note) + '</p>' : '') +
+        '</div></div>';
+    }).join('') + '</div></div>';
   }
   html += '</div>';
   // حاسبة الجمركة كانت في تبويب طلب سيارة المحذوف: تبقى هنا لتحت.

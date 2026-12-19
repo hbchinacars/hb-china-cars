@@ -33,7 +33,7 @@
   .chips{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:360px}
   .chip{background:var(--card);border:1px solid var(--accent);color:var(--text);
     border-radius:999px;padding:7px 14px;font-size:14px}
-  #enter{margin-top:30px;border:0;cursor:pointer;width:min(340px,100%);
+  #enter{margin-top:30px;border:0;cursor:pointer;width:min(340px,100%);display:block;text-decoration:none;
     background:linear-gradient(180deg,var(--accent2),var(--accent));color:var(--btn-text);
     font-size:21px;font-weight:800;padding:17px 20px;border-radius:16px;
     box-shadow:0 12px 30px rgba(0,0,0,.35)}
@@ -50,9 +50,6 @@
 </head>
 <body data-theme="2">
 
-<iframe id="portal" title="HB China Cars — مصلحة الزبائن"
-  src="https://script.google.com/macros/s/AKfycbx6DRaliyyU3LVWAEfnT0l8Z5MN5ULIS-EiTLs9M8Oagf84o0Lz5sTRA2PWEBNgsK4c/exec?client=1"
-  allow="camera; microphone; clipboard-write"></iframe>
 
 <div id="landing">
   <img class="logo" src="hb-logo.webp" alt="HB China Cars">
@@ -65,7 +62,7 @@
     <span class="chip">💰 الأسعار والفيش تيكنيك</span>
     <span class="chip">⚖️ قارن بين السيارات</span>
   </div>
-  <button id="enter" type="button">ادخل لمصلحة الزبائن</button>
+  <a id="enter" href="https://script.google.com/macros/s/AKfycbx6DRaliyyU3LVWAEfnT0l8Z5MN5ULIS-EiTLs9M8Oagf84o0Lz5sTRA2PWEBNgsK4c/exec?client=1">ادخل لمصلحة الزبائن</a>
   <p class="fallback">إذا ما تفتحتش الصفحة لداخل،
     <a href="https://script.google.com/macros/s/AKfycbx6DRaliyyU3LVWAEfnT0l8Z5MN5ULIS-EiTLs9M8Oagf84o0Lz5sTRA2PWEBNgsK4c/exec?client=1" target="_blank" rel="noopener">اضغط هنا</a>
   </p>
@@ -81,15 +78,7 @@
   var t = new URLSearchParams(location.search).get('theme');
   if (t && /^[1-6]$/.test(t)) document.body.dataset.theme = t;
 
-  var landing = document.getElementById('landing');
-  document.getElementById('enter').addEventListener('click', function () {
-    landing.classList.add('hidden');
-    document.body.classList.add('entered');
-  });
-  document.getElementById('back').addEventListener('click', function () {
-    landing.classList.remove('hidden');
-    document.body.classList.remove('entered');
-  });
+  // الدخول مباشرة لمصلحة الزبائن (بلا iframe) باش تمشي ديما
 </script>
 </body>
 </html>

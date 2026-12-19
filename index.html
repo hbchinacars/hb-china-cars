@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HB China Cars — مصلحة الزبائن</title>
+<meta name="description" content="مصلحة زبائن HB China Cars: تتبع سيارتك، اطلب سيارة من الصين، الأسعار والفيش تيكنيك.">
+<link rel="icon" href="hb-logo.webp">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;overflow:hidden;background:var(--bg2)}
+  /* ===== الثيمات: بدّل الرقم في ?theme= ===== */
+  body[data-theme="1"]{--bg1:#0b3d2e;--bg2:#06231a;--accent:#d4af37;--accent2:#f3d97b;--text:#ffffff;--muted:#cfe6da;--card:rgba(255,255,255,.08);--btn-text:#06231a}
+  body[data-theme="2"]{--bg1:#1a1a1a;--bg2:#000000;--accent:#d4af37;--accent2:#f3d97b;--text:#ffffff;--muted:#d8d8d8;--card:rgba(255,255,255,.07);--btn-text:#000000}
+  body[data-theme="3"]{--bg1:#ffffff;--bg2:#eef3f0;--accent:#0b6e4f;--accent2:#0b3d2e;--text:#0b3d2e;--muted:#4c6258;--card:rgba(11,61,46,.06);--btn-text:#ffffff}
+  body[data-theme="4"]{--bg1:#0a2a5e;--bg2:#041633;--accent:#38b6ff;--accent2:#9adcff;--text:#ffffff;--muted:#c9def7;--card:rgba(255,255,255,.08);--btn-text:#041633}
+  body[data-theme="5"]{--bg1:#5e0a14;--bg2:#2b0409;--accent:#ffb03a;--accent2:#ffd08a;--text:#ffffff;--muted:#f3d3d3;--card:rgba(255,255,255,.08);--btn-text:#2b0409}
+  body[data-theme="6"]{--bg1:#2b2f36;--bg2:#14171c;--accent:#c0c8d4;--accent2:#ffffff;--text:#ffffff;--muted:#c9d1dc;--card:rgba(255,255,255,.07);--btn-text:#14171c}
+
+  #portal{position:fixed;inset:0;width:100%;height:100%;border:0;background:#000}
+  #landing{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom));
+    background:radial-gradient(120% 90% at 50% 0%,var(--bg1) 0%,var(--bg2) 70%);
+    color:var(--text);transition:opacity .45s ease,visibility .45s}
+  #landing.hidden{opacity:0;visibility:hidden;pointer-events:none}
+  .logo{width:128px;height:128px;border-radius:28px;object-fit:cover;
+    border:3px solid var(--accent);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+  h1{margin-top:20px;font-size:34px;letter-spacing:.5px}
+  h1 .gold{color:var(--accent)}
+  .sub{margin-top:6px;font-size:19px;color:var(--muted)}
+  .tag{margin-top:14px;font-size:16px;line-height:1.7;color:var(--muted);max-width:340px}
+  .chips{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:360px}
+  .chip{background:var(--card);border:1px solid var(--accent);color:var(--text);
+    border-radius:999px;padding:7px 14px;font-size:14px}
+  #enter{margin-top:30px;border:0;cursor:pointer;width:min(340px,100%);
+    background:linear-gradient(180deg,var(--accent2),var(--accent));color:var(--btn-text);
+    font-size:21px;font-weight:800;padding:17px 20px;border-radius:16px;
+    box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  #enter:active{transform:scale(.98)}
+  .fallback{margin-top:18px;font-size:14px;color:var(--muted)}
+  .fallback a{color:var(--accent);font-weight:700}
+  .foot{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));font-size:13px;color:var(--muted)}
+  #back{position:fixed;z-index:9;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-start:14px;
+    width:46px;height:46px;border-radius:50%;border:2px solid var(--accent);padding:0;cursor:pointer;
+    background:var(--bg2);display:none;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+  #back img{width:100%;height:100%;object-fit:cover;display:block}
+  body.entered #back{display:block}
+</style>
+</head>
+<body data-theme="2">
+
+<iframe id="portal" title="HB China Cars — مصلحة الزبائن"
+  src="https://script.google.com/macros/s/AKfycbx6DRaliyyU3LVWAEfnT0l8Z5MN5ULIS-EiTLs9M8Oagf84o0Lz5sTRA2PWEBNgsK4c/exec?client=1"
+  allow="camera; microphone; clipboard-write"></iframe>
+
+<div id="landing">
+  <img class="logo" src="hb-logo.webp" alt="HB China Cars">
+  <h1>HB <span class="gold">China Cars</span></h1>
+  <div class="sub">بيع و شحن السيارات — مصلحة الزبائن</div>
+  <p class="tag">مرحبا بيك عندنا. تتبّع سيارتك من الصين حتى توصلك، واطلب سيارتك بلا ما تتنقل.</p>
+  <div class="chips">
+    <span class="chip">🚗 تتبع سيارتك بـ VIN</span>
+    <span class="chip">📋 اطلب سيارة</span>
+    <span class="chip">💰 الأسعار والفيش تيكنيك</span>
+    <span class="chip">⚖️ قارن بين السيارات</span>
+  </div>
+  <button id="enter" type="button">ادخل لمصلحة الزبائن</button>
+  <p class="fallback">إذا ما تفتحتش الصفحة لداخل،
+    <a href="https://script.google.com/macros/s/AKfycbx6DRaliyyU3LVWAEfnT0l8Z5MN5ULIS-EiTLs9M8Oagf84o0Lz5sTRA2PWEBNgsK4c/exec?client=1" target="_blank" rel="noopener">اضغط هنا</a>
+  </p>
+  <div class="foot">HB China Cars — العلمة، الجزائر</div>
+</div>
+
+<button id="back" type="button" title="HB China Cars" aria-label="رجوع للواجهة">
+  <img src="hb-logo.webp" alt="">
+</button>
+
+<script>
+  // الثيم يتبدل بـ ?theme=1..6 (للمعاينة)، والافتراضي هو اللي يختارو عبدو
+  var t = new URLSearchParams(location.search).get('theme');
+  if (t && /^[1-6]$/.test(t)) document.body.dataset.theme = t;
+
+  var landing = document.getElementById('landing');
+  document.getElementById('enter').addEventListener('click', function () {
+    landing.classList.add('hidden');
+    document.body.classList.add('entered');
+  });
+  document.getElementById('back').addEventListener('click', function () {
+    landing.classList.remove('hidden');
+    document.body.classList.remove('entered');
+  });
+</script>
+</body>
+</html>

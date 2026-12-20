@@ -1226,7 +1226,7 @@ var CAR_MODELS = {
  'Chery Arrizo 5':['Comfort مانيال','Luxury / Full Option أوتو'], 'Chery Arrizo 8':[],
  'Jetour Dashing':['Youth Edition 1.5T أوتو','Luxury','Flagship / Full Option'],
  'Jetour X70 Plus':['Luxury Edition 1.5T أوتو'], 'Jetour X70L':['Comfort','Luxury Edition'],
- 'Jetour X90 Plus':['Top 1.6T أوتو'], 'Jetour T2':['Traveller Plus 2.0T أوتو 4WD'],
+ 'Jetour X90 Plus':['Top 1.6T أوتو'], 'Jetour T2':['Explore+ 1.5T أوتو','Traveller Plus 2.0T أوتو 4WD'],
  'Jetour T1':['1.5T أوتو 2WD','2.0T Plus أوتو 4WD'],
  'Changan Alsvin':[], 'Changan CS35 Plus':[], 'Changan CS55 Plus':['Premium Edition'], 'Changan UNI-T':[], 'Changan UNI-K':[],
  'GAC GS3':['Basic','Medium','Emzoom','R-Style'],
@@ -3008,13 +3008,14 @@ var CLIENT_T = {
     cusRateDate: 'بتاريخ', cusRateChanges: 'يتبدل، تأكد منو في ALCES',
     cusValue: 'القيمة الجمركية', cusDutiesNew: 'جمركة جديدة',
     cusDutiesUsed: 'جمركة مستعملة أقل من 3 سنوات', cusDetails: 'التفاصيل', cusTvn: 'ضريبة السيارة الجديدة',
-    cusTotalNew: 'جمركة جديدة بالمصاريف كامل بالتقريب', cusTotalUsed: 'جمركة مستعملة أقل من 3 سنوات بالمصاريف كامل بالتقريب',
+    cusTotalNew: 'جديدة بجميع المصاريف', cusTotalUsed: 'مستعملة بجميع المصاريف',
     cusRights: 'حقوق الجمارك', cusExpenses: 'المصاريف', cusTotalApprox: 'المجموع بالتقريب',
     cusTvnVerify: 'ضريبة السيارة الجديدة مازال تتحقق (السعة/الكهربائية) — ما دخلتش في المجموع',
     cusSrcCatalog: 'السعر من كتالوج HB China Cars، تقدر تبدلو',
     cusSrcCn: 'السعر أحسن سعر سيارة جديدة لقيناه في السوق الصينية، تقدر تبدلو',
     cusSrcRef: 'الفاتورة من القيمة المرجعية FOB تاع الجمارك (Autres pays = الصين) — هادي هي لي تحسب بيها الجمارك، تقدر تبدلها',
-    cusNoPrice: 'السعر عند الطلب — فاتورة سيارة جديدة مازال تتحقق، ما نقدروش نحسبو الجمركة حتى تتعرف.',
+    cusChooseTrim: 'اختار الفينيسيون: المانيال ماشي كيما Battle ولا Full Option، كل وحدة وفاتورتها.',
+    cusPending: 'فاتورة جديدة مازال تتحقق', cusNoPrice: 'السعر عند الطلب — فاتورة سيارة جديدة مازال تتحقق، ما نقدروش نحسبو الجمركة حتى تتعرف.',
     cusEngine: 'المحرك من الفيش', cusBracket: 'الشريحة',
     cusOver1800: '⚠️ فوق 1800 سم³ الجمركة تقفز بزاف (TIC 60%).',
     cusVerify: 'تتحقق في ALCES', cusHs: 'كود SH',
@@ -3092,13 +3093,14 @@ var CLIENT_T = {
     cusRateDate: 'au', cusRateChanges: 'il change, vérifiez sur ALCES',
     cusValue: 'Valeur en douane', cusDutiesNew: 'Droits neuf',
     cusDutiesUsed: 'Droits occasion moins de 3 ans', cusDetails: 'Détails', cusTvn: 'Taxe véhicule neuf',
-    cusTotalNew: 'Dédouanement neuf, tous frais, approximatif', cusTotalUsed: 'Dédouanement occasion moins de 3 ans, tous frais, approximatif',
+    cusTotalNew: 'Neuve, tous frais', cusTotalUsed: 'Occasion, tous frais',
     cusRights: 'Droits de douane', cusExpenses: 'Frais', cusTotalApprox: 'Total approximatif',
     cusTvnVerify: 'Taxe véhicule neuf à vérifier (cylindrée/électrique) — non incluse dans le total',
     cusSrcCatalog: 'Prix du catalogue HB China Cars, modifiable',
     cusSrcCn: 'Meilleur prix voiture neuve trouvé sur le marché chinois, modifiable',
     cusSrcRef: 'Facture depuis la valeur de référence FOB des douanes (Autres pays = Chine), modifiable',
-    cusNoPrice: "Prix sur demande — facture voiture neuve à vérifier, estimation impossible sans le prix.",
+    cusChooseTrim: 'Choisissez la finition : la manuelle n’est pas la Battle ni la Full Option, chacune a sa facture.',
+    cusPending: "Facture neuve à vérifier", cusNoPrice: "Prix sur demande — facture voiture neuve à vérifier, estimation impossible sans le prix.",
     cusEngine: 'Moteur (fiche)', cusBracket: 'Tranche',
     cusOver1800: '⚠️ Plus de 1800 cm³: les droits explosent (TIC 60%).',
     cusVerify: 'à vérifier sur ALCES', cusHs: 'Code SH',
@@ -3178,13 +3180,14 @@ var CLIENT_T = {
     cusRateDate: 'as of', cusRateChanges: 'it changes, check on ALCES',
     cusValue: 'Customs value', cusDutiesNew: 'New-car duties',
     cusDutiesUsed: 'Used under 3 years duties', cusDetails: 'Details', cusTvn: 'New-car tax',
-    cusTotalNew: 'New-car customs, all expenses, approximate', cusTotalUsed: 'Used under 3 years customs, all expenses, approximate',
+    cusTotalNew: 'New, all expenses', cusTotalUsed: 'Used, all expenses',
     cusRights: 'Customs duties', cusExpenses: 'Expenses', cusTotalApprox: 'Approximate total',
     cusTvnVerify: 'New-car tax still to verify (engine size/electric) — not included in the total',
     cusSrcCatalog: 'Price from HB China Cars catalog, editable',
     cusSrcCn: 'Best new-car price found on the Chinese market, editable',
     cusSrcRef: 'Invoice from the customs FOB reference value (Autres pays = China), editable',
-    cusNoPrice: 'Price on request — new-car invoice still to verify, cannot estimate customs yet.',
+    cusChooseTrim: 'Choose the trim: the manual is not the Battle or Full Option, each has its own invoice.',
+    cusPending: 'New-car invoice to verify', cusNoPrice: 'Price on request — new-car invoice still to verify, cannot estimate customs yet.',
     cusEngine: 'Engine (sheet)', cusBracket: 'Bracket',
     cusOver1800: '⚠️ Over 1800 cc duties jump a lot (TIC 60%).',
     cusVerify: 'verify on ALCES', cusHs: 'HS code',
@@ -7223,7 +7226,196 @@ function alcesModelMatch(a, b) {
   return x.slice(-(y.length + 1)) === ' ' + y ||
     y.slice(-(x.length + 1)) === ' ' + x;
 }
-function clientCnBestFor(model) {
+/* فواتير جمركة موثقة سيارة جديدة FOB حسب الموديل والفينيسيون
+ * (Abdou 20 ديسمبر 2026: «زيد السيارات كامل كامل»).
+ * كل سعر من صفحة بيع/تصدير سيارة جديدة، المصدر والسنة
+ * والمدينة معاه. المستعملة ما تدخلش أبداً. لي ما عندهاش
+ * سعر موثق ولا مرجعية تبقى «فاتورة سيارة جديدة مازال
+ * تتحقق» بلا رقم مخترع. القيمة الجمركية = الأعلى بين
+ * هاد الفاتورة والقيمة المرجعية FOB تاع جداول عبدو. */
+var CUSTOMS_NEW_INVOICES = {
+ 'Geely Coolray': [
+  {trim:'مانيال',usd:8000,year:'2025',city:'Nansha',source:'PortStar Auto',match:'مانيال|manuel|manual|super power'},
+  {trim:'Battle',usd:11650,year:'2026',city:'Guangzhou',source:'global-ucars',match:'battle|باتل'},
+  {trim:'Full Option',usd:11950,year:'2026',city:'Guangzhou',source:'global-ucars',match:'full option|flagship|المجمولة|gf'}],
+ 'Geely Emgrand': [
+  {trim:'أوتو CVT',usd:8446,year:'2023',city:'Nansha',source:'global-ucars',match:'أوتو|auto|cvt|flagship'}],
+ 'Geely GX3 Pro': [
+  {trim:'مانيال',usd:7250,year:'2026',city:'Hangzhou',source:'made-in-china / PortAuto',match:'مانيال|manuel|manual|start|fun|drive'},
+  {trim:'أوتو CVT',usd:8050,year:'2026',city:'Hangzhou',source:'made-in-china / PortAuto',match:'أوتو|auto|cvt|privil'}],
+ 'Geely Boyue L': [
+  {trim:'1.5TD DCT',usd:12000,year:'2025',city:'Hangzhou',source:'made-in-china',match:'1.5|dct'}],
+ 'Geely Xingyue L': [
+  {trim:'2.0TD',usd:18500,year:'2026',city:'China',source:'tongluauto',match:'2.0'}],
+ 'Geely Preface': [
+  {trim:'2.0T',usd:17089,year:'2026',city:'China',source:'chinaautotrade',match:'2.0'}],
+ 'Livan X3 Pro': [
+  {trim:'مانيال',usd:7050,year:'',city:'Nansha',source:'global-ucars',match:'مانيال|manuel|manual'},
+  {trim:'أوتو CVT',usd:7100,year:'2024',city:'Nansha',source:'PortStar Auto',match:'أوتو|auto|cvt'}],
+ 'Livan X6 Pro': [
+  {trim:'1.5T LUX',usd:10200,year:'2025',city:'China',source:'accio',match:'lux|1.5'}],
+ 'Kaiyi X3 Pro': [
+  {trim:'مانيال',usd:6850,year:'2025',city:'China',source:'Karry Automobile Export',match:'مانيال|manuel|manual'},
+  {trim:'Beyond',usd:8000,year:'',city:'Nansha',source:'facebook',match:'beyond|luxury|flagship'}],
+ 'Kaiyi X7': [
+  {trim:'Full Options',usd:10550,year:'',city:'Nansha',source:'autos1000',match:'full'}],
+ 'Chery Tiggo 2 Pro': [
+  {trim:'مانيال',usd:7600,year:'',city:'Foshan / Nansha',source:'CPC/Ben Auto',match:'مانيال|manuel|manual|comfort'},
+  {trim:'أوتو CVT',usd:6900,year:'',city:'Wuhu',source:'made-in-china',match:'أوتو|auto|cvt|luxury'}],
+ 'Chery Tiggo 4 Pro': [
+  {trim:'مانيال',usd:9700,year:'',city:'Shanghai',source:'Auto in China',match:'مانيال|manuel|manual|comfort'},
+  {trim:'أوتو CVT',usd:10300,year:'',city:'Shanghai',source:'Auto in China',match:'أوتو|auto|cvt|luxury|premium'}],
+ 'Chery Tiggo 7 Pro': [
+  {trim:'أوتو',usd:15800,year:'2025',city:'Shanghai / Guangzhou',source:'Motarox',match:'أوتو|auto|comfort|luxury'}],
+ 'Chery Tiggo 8 Pro': [
+  {trim:'Luxury',usd:15600,year:'2026',city:'Nansha',source:'global-ucars',match:'luxury|premium|المجمولة'},
+  {trim:'Comfort',usd:14200,year:'2026',city:'Nansha',source:'global-ucars',match:'comfort'}],
+ 'Chery Arrizo 5': [
+  {trim:'مانيال',usd:8400,year:'',city:'Shanghai',source:'Auto in China',match:'مانيال|manuel|manual|comfort'},
+  {trim:'أوتو CVT',usd:9800,year:'',city:'Shanghai',source:'Auto in China',match:'أوتو|auto|cvt|luxury|full'}],
+ 'Chery Arrizo 8': [
+  {trim:'Max 1.6T',usd:19950,year:'2025',city:'Nansha',source:'ChinaCarDirect',match:'max|1.6'}],
+ 'Jetour Dashing': [
+  {trim:'Luxury 1.5T',usd:12700,year:'2026',city:'Nansha',source:'GAO International',match:'luxury|youth|flagship|full'}],
+ 'Jetour X70 Plus': [
+  {trim:'أوتو',usd:15600,year:'2025',city:'Guangzhou',source:'LesBulles',match:'أوتو|auto|luxury|comfort'}],
+ 'Jetour T2': [
+  {trim:'Explore+ 1.5T',usd:20200,year:'',city:'Nansha',source:'GAO International',match:'explore|1.5'},
+  {trim:'Discovery 2.0T',usd:23500,year:'',city:'Nansha',source:'China Indigenous Automobile Exports',match:'discovery'},
+  {trim:'Conquest 2.0T',usd:26600,year:'',city:'Nansha',source:'China Indigenous Automobile Exports',match:'conquest|traveller'}],
+ 'Jetour T1': [
+  {trim:'1.5TD Discovery',usd:17083,year:'',city:'Nansha',source:'ChinaAutoTrade',match:'1.5|discovery'}],
+ 'Omoda 5': [
+  {trim:'1.5T CVT',usd:11080,year:'2025',city:'Nansha',source:'Bymotorcar',match:'1.5|cvt'}],
+ 'Exeed LX': [
+  {trim:'1.5T CVT',usd:14100,year:'2024',city:'Qingdao',source:'QD Autostar',match:'1.5|cvt'}],
+ 'MG5': [
+  {trim:'Flagship',usd:8700,year:'2026',city:'Nansha',source:'global-ucars',match:'flagship|المجمولة'},
+  {trim:'مانيال',usd:7200,year:'2026',city:'Nansha',source:'global-ucars',match:'مانيال|manuel|manual|youth'},
+  {trim:'أوتو CVT',usd:8545,year:'2026',city:'Nansha',source:'chngoodcar',match:'أوتو|auto|cvt|luxury'}],
+ 'MG ZS': [
+  {trim:'أوتو',usd:10000,year:'',city:'Guangzhou',source:'China Auto',match:'أوتو|auto'}],
+ 'Roewe i5': [
+  {trim:'مانيال',usd:6800,year:'2026',city:'Nansha',source:'global-ucars',match:'مانيال|manuel|manual|comfort'},
+  {trim:'أوتو',usd:8300,year:'',city:'Nansha',source:'Jamaido car',match:'أوتو|auto'}],
+ 'VW Golf': [
+  {trim:'8.5 R-Line',usd:20500,year:'2026',city:'Nansha',source:'GAO International',match:'8.5|r-line|300tsi'}],
+ 'VW Polo': [
+  {trim:'أوتو Full Option',usd:10000,year:'',city:'Guangzhou',source:'Guangzhou Chengli',match:'أوتو|auto|full'}],
+ 'VW Lavida': [
+  {trim:'أوتو',usd:14600,year:'2025',city:'China',source:'China ZX Auto Export',match:'أوتو|auto'}],
+ 'VW Sagitar': [
+  {trim:'S Comfort',usd:13800,year:'',city:'China',source:'chinese_automobile_exporters8',match:'comfort|300tsi'}],
+ 'VW T-Roc': [
+  {trim:'Full Option',usd:17800,year:'2025',city:'China',source:'Price List 2025-03-17',match:'full|starlight|300tsi'}],
+ 'VW Tacqua': [
+  {trim:'200TSI أوتو',usd:12900,year:'2023',city:'China',source:'Price List 2025-03-17',match:'200tsi|1.2|أوتو|auto'}],
+ 'VW Tharu XR': [
+  {trim:'300TSI',usd:14900,year:'2025',city:'China',source:'Price List 2025-03-17',match:'300tsi|1.5'}],
+ 'VW T-Cross': [
+  {trim:'300TSI Luxury',usd:14600,year:'2023',city:'China',source:'Price List 2025-03-17',match:'300tsi|luxury|1.5'}],
+ 'Jetta VA3': [
+  {trim:'مانيال',usd:10600,year:'2025',city:'China',source:'JP Chinese Cars',match:'مانيال|manuel|manual|enjoy'}],
+ 'Jetta VS5': [
+  {trim:'Full Option أوتو',usd:13100,year:'2026',city:'Nansha',source:'global-ucars',match:'full|dsg|أوتو|auto'},
+  {trim:'مانيال',usd:10680,year:'2026',city:'Nansha',source:'chngoodcar',match:'مانيال|manuel|manual|pioneer'}],
+ 'Jetta VS7': [
+  {trim:'مانيال',usd:12000,year:'2026',city:'Changsha',source:'sinovcleglobal',match:'مانيال|manuel|manual'},
+  {trim:'أوتو',usd:15500,year:'2026',city:'Changsha',source:'sinovcleglobal',match:'أوتو|auto|luxury'}],
+ 'Skoda Octavia': [
+  {trim:'Pro 280TSI أوتو',usd:17300,year:'2025',city:'China',source:'Price List 2025-03-17',match:'pro|280tsi|أوتو|auto'}],
+ 'Skoda Kamiq': [
+  {trim:'GT أوتو',usd:14200,year:'2025',city:'China',source:'Price List 2025-03-17',match:'gt|أوتو|auto'}],
+ 'Kia K3': [
+  {trim:'1.5L CVT',usd:11130,year:'2024',city:'Nansha',source:'chinacardirect',match:'1.5|cvt|comfort'}],
+ 'Kia K5': [
+  {trim:'1.5T Luxury',usd:18000,year:'2025',city:'China',source:'chinanev',match:'1.5|luxury'}],
+ 'Kia Seltos': [
+  {trim:'1.5L IVT Luxury',usd:11700,year:'2026',city:'Nansha',source:'global-ucars',match:'1.5|ivt|luxury'}],
+ 'Kia Sonet': [
+  {trim:'1.5L Comfort',usd:10000,year:'2024',city:'China',source:'chinanev',match:'1.5|comfort'}],
+ 'Kia KX1': [
+  {trim:'1.4L CVT',usd:8000,year:'2026',city:'China',source:'chinanev',match:'1.4|cvt|fun'}],
+ 'Hyundai Elantra': [
+  {trim:'1.5L CVT',usd:9000,year:'2023',city:'China',source:'chinanev',match:'1.5|cvt|gls'}],
+ 'Hyundai Tucson': [
+  {trim:'1.5T',usd:15000,year:'2025',city:'China',source:'chinanev',match:'1.5|leading'}],
+ 'Dongfeng Fengon ix5': [
+  {trim:'1.5T CVT',usd:14354,year:'',city:'Chongqing',source:'accio / Alibaba',match:'1.5|cvt'}],
+ 'DFSK Glory 500': [
+  {trim:'1.5 CVT',usd:12800,year:'2025',city:'China',source:'accio / Alibaba',match:'1.5|cvt|مانيال|manual'}],
+ 'DFSK Glory 580': [
+  {trim:'1.5T',usd:14300,year:'2025',city:'Chongqing',source:'accio / Alibaba',match:'1.5'}],
+ 'Changan Alsvin': [
+  {trim:'مانيال',usd:6400,year:'',city:'Chongqing',source:'accio / Alibaba',match:'مانيال|manuel|manual|international'}],
+ 'Changan CS35 Plus': [
+  {trim:'أوتو',usd:10954,year:'2025',city:'Hengshui',source:'made-in-china',match:'أوتو|auto'}],
+ 'Changan CS55 Plus': [
+  {trim:'1.5T Elite',usd:11000,year:'2026',city:'China',source:'chinanev',match:'1.5|elite|premium'}],
+ 'Changan UNI-T': [
+  {trim:'أوتو',usd:13550,year:'2025',city:'Chengdu',source:'made-in-china',match:'أوتو|auto|1.5|2.0'}],
+ 'Haval Jolion': [
+  {trim:'أوتو',usd:9570,year:'',city:'Chengdu',source:'made-in-china',match:'أوتو|auto|rise|best|dct'}],
+ 'Haval H6': [
+  {trim:'1.5T أوتو',usd:10890,year:'2025',city:'Guangzhou',source:'made-in-china',match:'1.5|أوتو|auto|dynasty|supreme'}],
+ 'GAC GS3': [
+  {trim:'R-Style',usd:11800,year:'2026',city:'Nansha',source:'PortStar Auto',match:'r-style'},
+  {trim:'Emzoom',usd:8600,year:'2026',city:'Nansha',source:'PortStar Auto',match:'emzoom'}],
+ 'GAC Emkoo': [
+  {trim:'1.5T بنزين',usd:10520,year:'',city:'China',source:'accio / Alibaba',match:'1.5|بنزين'}],
+ 'BYD Qin Plus': [
+  {trim:'DM-i',usd:10400,year:'2026',city:'China',source:'zebramotors',match:'dm-i|هيبريد|hybrid'}],
+ 'BYD Song Plus': [
+  {trim:'DM-i',usd:19969,year:'',city:'China',source:'chinaevexport',match:'dm-i|هيبريد|hybrid'}]
+};
+function customsTrimOptions(model) {
+  var list = CUSTOMS_NEW_INVOICES[model] || [];
+  return list.map(function (e) {
+    return { trim: e.trim, usd: e.usd };
+  });
+}
+function customsTrimInvoice(model, trim) {
+  var list = CUSTOMS_NEW_INVOICES[model] || [];
+  if (!list.length) return null;
+  var t = String(trim || '').toLowerCase();
+  var entry = null;
+  list.forEach(function (e) {
+    if (!entry && t && t === e.trim.toLowerCase()) entry = e;
+  });
+  if (!entry && t) {
+    list.forEach(function (e) {
+      if (!entry && e.match &&
+          new RegExp(e.match, 'i').test(t)) entry = e;
+    });
+  }
+  if (!entry && !t && list.length === 1) entry = list[0];
+  if (!entry) return null;
+  /* الأعلى بين الفاتورة الموثقة والقيمة المرجعية FOB. */
+  var info = alcesEngineInfo(model);
+  var ref = null;
+  info.variants.forEach(function (v) {
+    var r = customsRefFor(model, v);
+    if (r && (!ref || r.usd > ref.usd)) ref = r;
+  });
+  info.ccs.forEach(function (cc) {
+    var r = customsRefFor(model, { kind: info.isHybrid
+      ? 'hybrid' : 'petrol', cc: cc });
+    if (r && (!ref || r.usd > ref.usd)) ref = r;
+  });
+  if (ref && ref.usd > entry.usd) {
+    return { amount: ref.usd, currency: 'USD', source: 'ref',
+      trim: entry.trim, ref: ref,
+      cn: { model: model + ' — ' + entry.trim, year: entry.year,
+        city: entry.city, source: entry.source, date: '' } };
+  }
+  return { amount: entry.usd, currency: 'USD', source: 'trim',
+    trim: entry.trim, cn: { model: model + ' — ' + entry.trim,
+      year: entry.year, city: entry.city, source: entry.source,
+      date: '' } };
+}
+function clientCnBestFor(model, trim) {
+  // Coolray: فاتورة حسب الفينيسيون برك، ما نخلطوش بالعام.
+  if (customsTrimOptions(model).length) return null;
   var list = (CLIENT.catalog && CLIENT.catalog.cnBest) || [];
   var best = null;
   list.forEach(function (e) {
@@ -7241,14 +7433,25 @@ function clientCnBestFor(model) {
  *  الجمارك. ما كاش جديدة وما كاش مرجعية = بلا فاتورة افتراضية
  *  (مازال تتحقق)، ما نخترعوش رقم وما نستعملوش سعر مستعملة. */
 function clientCustomsSource(model, trim, color) {
+  var trimInv = customsTrimInvoice(model, trim);
+  if (customsTrimOptions(model).length && !trimInv) return null;
+  if (trimInv) return trimInv;
   var p = clientPriceCalc(model, trim || '', color || '');
   if (p.price > 0) {
     return { amount: p.price, currency: 'DZD', source: 'catalog' };
   }
-  var cn = clientCnBestFor(model);
+  var cn = clientCnBestFor(model, trim);
   var info = alcesEngineInfo(model);
-  var ref = info.variants.length
-    ? customsRefFor(model, info.variants[0]) : null;
+  var ref = null;
+  info.variants.forEach(function (v) {
+    var r = customsRefFor(model, v);
+    if (r && (!ref || r.usd > ref.usd)) ref = r;
+  });
+  info.ccs.forEach(function (cc) {
+    var r = customsRefFor(model, { kind: info.isHybrid
+      ? 'hybrid' : 'petrol', cc: cc });
+    if (r && (!ref || r.usd > ref.usd)) ref = r;
+  });
   if (ref && (!cn || ref.usd > cn.priceUsd)) {
     return { amount: ref.usd, currency: 'USD', source: 'ref',
       ref: ref, cn: cn };
@@ -7279,53 +7482,26 @@ function clientCustomsEstOutHtml(model, invoice, currency, rate) {
     return '<p class="hint">⚠️ ' + esc(info.verifyNote) + '</p>';
   }
   var invoiceDzd = currency === 'USD' ? invoice * rate : invoice;
+  /* Abdou 20 ديسمبر 2026: «اكتب بجميع المصاريف فقط ماتبينش
+   * التفاصيل» — سطرين برك للزبون، بلا حقوق/ضريبة/مصاريف
+   * مفصلة. الحساب ما تبدلش. */
   return info.variants.map(function (v) {
     var cv = customsValueWithRef(model, v, invoiceDzd, rate);
     var est = alcesEstimate(cv.valueDzd, rate, v, 0);
     if (!est) return '';
     var big = 'font-size:1.45em;font-weight:800;line-height:1.7';
-    var small = 'font-size:.85em;line-height:1.9;opacity:.85';
-    function partLines(parts) {
-      return parts.map(function (x) {
-        return x.name + ' ' + x.pct + '%: ' + fmtNum(x.amount) +
-          ' DZD<br>';
-      }).join('');
-    }
     return '<div class="alert alert-warn">' +
+      (info.variants.length > 1
+        ? '<div>' + esc(v.label) + '</div>' : '') +
       '<div style="' + big + '">' + ct('cusTotalNew') + ': ' +
       fmtNum(est.totalNewMin) + ' – ' + fmtNum(est.totalNewMax) +
       ' DZD</div>' +
       '<div style="' + big + '">' + ct('cusTotalUsed') + ': ' +
       fmtNum(est.totalUsedMin) + ' – ' + fmtNum(est.totalUsedMax) +
       ' DZD</div>' +
-      (v.cc > 1800 ? '<div>' + ct('cusOver1800') + '</div>' : '') +
       (est.tvn == null
         ? '<div>⚠️ ' + ct('cusTvnVerify') + '</div>' : '') +
-      '<details><summary style="cursor:pointer">' +
-      ct('cusDetails') + '</summary><div style="' + small + '">' +
-      esc(v.label) + '<br>' +
-      ct('cusBracket') + ': ' + esc(est.rates.bracket) + '<br>' +
-      ct('cusHs') + ': ' +
-      (est.rates.hs ? est.rates.hs : ct('cusVerify')) + '<br>' +
-      ct('cusValue') + ': ' + fmtNum(est.value) + ' DZD<br>' +
-      ct('cusDutiesNew') + ':<br>' +
-      ct('cusRights') + ': ' + fmtNum(est.rightsNew) + ' DZD<br>' +
-      partLines(est.newParts) +
-      (est.tvn != null
-        ? ct('cusTvn') + ': ' + fmtNum(est.tvn) + ' DZD<br>'
-        : ct('cusTvn') + ': ' + ct('cusVerify') + '<br>') +
-      ct('cusExpenses') + ': ' + fmtNum(est.expensesMin) + ' – ' +
-      fmtNum(est.expensesMax) + ' DZD<br>' +
-      ct('cusTotalApprox') + ': ' + fmtNum(est.totalNewMin) + ' – ' +
-      fmtNum(est.totalNewMax) + ' DZD<br>' +
-      ct('cusDutiesUsed') + ':<br>' +
-      ct('cusRights') + ': ' + fmtNum(est.rightsUsed) + ' DZD<br>' +
-      partLines(est.usedParts) +
-      ct('cusExpenses') + ': ' + fmtNum(est.expensesMin) + ' – ' +
-      fmtNum(est.expensesMax) + ' DZD<br>' +
-      ct('cusTotalApprox') + ': ' + fmtNum(est.totalUsedMin) + ' – ' +
-      fmtNum(est.totalUsedMax) + ' DZD<br>' +
-      '</div></details></div>';
+      '</div>';
   }).join('') +
     (info.verifyNote
       ? '<p class="hint">⚠️ ' + esc(info.verifyNote) + '</p>' : '');
@@ -7338,14 +7514,31 @@ function clientCustomsEstHtml(model, trim, color) {
     ' — 🚗 ' + esc(model) + '</h3>' +
     '<p class="hint">' + ct('cusEngine') + ': ' +
     esc(info.engine || ct('fichePending')) + '</p>';
+  var trimOpts = customsTrimOptions(model);
+  if (trimOpts.length) {
+    html += '<label>' + ct('trim') + '</label>' +
+      '<select class="tool-input" id="clCusTrim" ' +
+      'onchange="clientCustomsPick(\'' + esc(model) +
+      '\', this.value)">' +
+      '<option value=""' + (!src ? ' selected' : '') + '>— ' +
+      ct('trim') + ' —</option>' +
+      trimOpts.map(function (o) {
+        return '<option value="' + esc(o.trim) + '"' +
+          (src && src.trim === o.trim ? ' selected' : '') + '>' +
+          esc(o.trim) + ' — ' + fmtNum(o.usd) + ' USD</option>';
+      }).join('') + '</select>';
+  }
   if (!src) {
-    return html + '<p class="hint">⚠️ ' + ct('cusNoPrice') + '</p>' +
+    return html + '<p class="hint">⚠️ ' +
+      (trimOpts.length ? ct('cusChooseTrim') : ct('cusNoPrice')) +
+      '</p>' +
       '<a class="tool-btn" style="display:block;text-align:center;' +
       'text-decoration:none" target="_blank" rel="noopener" href="' +
       esc(d.alcesUrl) + '">' + ct('alcesBtn') + '</a></div>';
   }
   html += '<div class="client-price car-big-price">🚗 <b>' +
-    esc(model) + '</b><br>' + ct('priceToday') + ': <b>' +
+    esc(model) + (src.trim ? ' — ' + esc(src.trim) : '') +
+    '</b><br>' + ct('priceToday') + ': <b>' +
     fmtNum(src.amount) + ' ' + src.currency + '</b></div>' +
     '<p class="hint">' +
     (src.source === 'catalog' ? ct('cusSrcCatalog')
@@ -7388,8 +7581,9 @@ function clientCustomsEstRecalc() {
 function clientCustomsGridLine(model) {
   var src = clientCustomsSource(model, '', '');
   if (!src) {
-    return '<div class="car-tile-customs">🛃 ' + ct('cusNoPrice') +
-      '</div>';
+    return '<div class="car-tile-customs">🛃 ' +
+      (customsTrimOptions(model).length > 1
+        ? ct('cusChooseTrim') : ct('cusPending')) + '</div>';
   }
   var d = clientCustomsDefaults();
   var info = alcesEngineInfo(model);
@@ -7404,14 +7598,21 @@ function clientCustomsGridLine(model) {
   var est = alcesEstimate(cv.valueDzd, d.rate, info.variants[0], 0);
   if (!est) return '';
   return '<div class="car-tile-customs">' + ct('cusGrid') + ':<br>' +
-    ct('newCar') + ' <b>' + fmtNum(est.totalNewMin) + ' – ' +
+    ct('cusTotalNew') + ' <b>' + fmtNum(est.totalNewMin) + ' – ' +
     fmtNum(est.totalNewMax) + ' DZD</b> · ' +
-    ct('usedCar') + ' <b>' + fmtNum(est.totalUsedMin) + ' – ' +
+    ct('cusTotalUsed') + ' <b>' + fmtNum(est.totalUsedMin) + ' – ' +
     fmtNum(est.totalUsedMax) + ' DZD</b></div>';
 }
 /** عند الشركاء: نفس الحساب لأي موديل، الفاتورة تعمّر من أحسن
  *  سعر في السوق الصينية وتتبدل بيدك. */
-function partnerCnBestFor(model) {
+function partnerCnBestFor(model, trim) {
+  var trimInv = customsTrimInvoice(model, trim);
+  if (trimInv) {
+    return { equivalentUsd: trimInv.amount, trimInvoice: true,
+      model: trimInv.cn.model, year: trimInv.cn.year,
+      city: trimInv.cn.city, source: trimInv.cn.source, date: '' };
+  }
+  if (customsTrimOptions(model).length) return null;
   var items = ((state.chineseMarket || {}).items || []).filter(
     function (x) {
       return x.yearInRange &&
@@ -7434,12 +7635,15 @@ function partnerCustomsEstHtml() {
     'TIC فوق 1800 + TVA 19%، مستعملة أقل من 3 سنوات بالتخفيض، ' +
     'المجموع بالتقريب بالمصاريف كامل (مصاريف 20 حتى 30 مليون، والضريبة للجديدة برك)، الدقيقة في ALCES.</p>' +
     '<label>الموديل</label><select class="tool-input" id="estModel" ' +
-    'onchange="partnerCustomsEstPrefill()">' +
+    'onchange="partnerCustomsEstModelChange()">' +
     models.map(function (model) {
       return '<option value="' + esc(model) + '"' +
         (model === first ? ' selected' : '') + '>' + esc(model) +
         '</option>';
     }).join('') + '</select>' +
+    '<label>الفينيسيون</label><select class="tool-input" id="estTrim" ' +
+    'onchange="partnerCustomsEstPrefill()">' +
+    partnerCustomsTrimOptionsHtml(first) + '</select>' +
     '<div id="estSrc" class="hint">' +
     (cn ? 'أحسن سعر سيارة جديدة في السوق الصينية: ' + fmtNum(cn.equivalentUsd) +
       ' دولار (' + esc(cn.model) + ' ' + esc(cn.year) + ' · ' +
@@ -7458,9 +7662,29 @@ function partnerCustomsEstHtml() {
     'onclick="partnerCustomsEstCalc()">احسب الجمركة بالتقريب</button>' +
     '<div id="estOut"></div>';
 }
+function partnerCustomsTrimOptionsHtml(model) {
+  var opts = customsTrimOptions(model);
+  var trims = opts.length
+    ? opts.map(function (o) { return o.trim; })
+    : (CAR_MODELS[model] || []);
+  return '<option value="">— اختار الفينيسيون —</option>' +
+    trims.map(function (t) {
+      var o = opts.filter(function (x) { return x.trim === t; })[0];
+      return '<option value="' + esc(t) + '">' + esc(t) +
+        (o ? ' — ' + fmtNum(o.usd) + ' دولار' : '') + '</option>';
+    }).join('');
+}
+function partnerCustomsEstModelChange() {
+  var trimEl = $('estTrim');
+  if (trimEl) {
+    trimEl.innerHTML =
+      partnerCustomsTrimOptionsHtml(textOf('estModel'));
+  }
+  partnerCustomsEstPrefill();
+}
 function partnerCustomsEstPrefill() {
   var model = textOf('estModel');
-  var cn = partnerCnBestFor(model);
+  var cn = partnerCnBestFor(model, textOf('estTrim'));
   if (!cn) {
     var info0 = alcesEngineInfo(model);
     var ref0 = info0.variants.length
@@ -7472,10 +7696,15 @@ function partnerCustomsEstPrefill() {
   var src = $('estSrc'), inv = $('estInvoice');
   if (src) {
     src.textContent = cn
-      ? 'أحسن سعر سيارة جديدة في السوق الصينية: ' + fmtNum(cn.equivalentUsd) +
+      ? (cn.trimInvoice
+        ? 'فاتورة سيارة جديدة حسب الفينيسيون: '
+        : 'أحسن سعر سيارة جديدة في السوق الصينية: ') +
+        fmtNum(cn.equivalentUsd) +
         ' دولار (' + cn.model + ' ' + cn.year + ' · ' + cn.city +
         ' · ' + cn.source + ' ' + cn.date + ')'
-      : 'ما كاش سعر سيارة جديدة في السوق الصينية لهاد الموديل، حط فاتورة الجديدة بيدك (المستعملة ما تدخلش).';
+      : (customsTrimOptions(model).length
+        ? 'اختار الفينيسيون: المانيال ماشي كيما Battle ولا Full Option، كل وحدة وفاتورتها.'
+        : 'ما كاش سعر سيارة جديدة في السوق الصينية لهاد الموديل، حط فاتورة الجديدة بيدك (المستعملة ما تدخلش).');
   }
   if (inv) inv.value = cn ? cn.equivalentUsd : '';
   partnerCustomsEstCalc();
@@ -7511,11 +7740,11 @@ function partnerCustomsEstCalc() {
       }).join('');
     }
     return '<div class="alert alert-warn">' +
-      '<div style="' + big + '">جمركة جديدة بالمصاريف كامل بالتقريب: ' +
+      '<div style="' + big + '">جديدة بجميع المصاريف: ' +
       fmtNum(est.totalNewMin) + ' – ' + fmtNum(est.totalNewMax) +
       ' دج</div>' +
       '<div style="' + big + '">جمركة مستعملة أقل من 3 سنوات ' +
-      'بالمصاريف كامل بالتقريب: ' + fmtNum(est.totalUsedMin) +
+      '' + fmtNum(est.totalUsedMin) +
       ' – ' + fmtNum(est.totalUsedMax) + ' دج</div>' +
       (v.cc > 1800
         ? '<div>⚠️ فوق 1800 سم³ الجمركة تقفز بزاف (TIC 60%).</div>'
@@ -7571,6 +7800,18 @@ function clientCustomsSearchHtml() {
   return '<p class="hint">🔎 ' + hits.length + ' / ' +
     Object.keys(CAR_MODELS).length + '</p>' +
     '<div class="cus-search-results">' + hits.map(function (m) {
+    var trimOpts = customsTrimOptions(m);
+    if (trimOpts.length) {
+      return trimOpts.map(function (o) {
+        return '<button class="cus-search-item" type="button" ' +
+          'onclick="clientCustomsPick(\'' + esc(m) + '\', \'' +
+          esc(o.trim) + '\')">' +
+          '<span>🚗 ' + esc(m) + ' — ' + esc(o.trim) +
+          ' <small>' + carFuelLabel(m) + '</small></span>' +
+          '<span class="cus-search-price">' + fmtNum(o.usd) +
+          ' USD</span></button>';
+      }).join('');
+    }
     var src = clientCustomsSource(m, '', '');
     return '<button class="cus-search-item" type="button" ' +
       'onclick="clientCustomsPick(\'' + esc(m) + '\')">' +
@@ -7578,7 +7819,7 @@ function clientCustomsSearchHtml() {
       '</small></span>' +
       '<span class="cus-search-price">' +
       (src ? fmtNum(src.amount) + ' ' + src.currency
-        : ct('priceOnRequest')) + '</span></button>';
+        : ct('cusPending')) + '</span></button>';
   }).join('') + '</div>';
 }
 function clientCustomsSearchInput(v) {
@@ -7586,11 +7827,12 @@ function clientCustomsSearchInput(v) {
   var out = $('clCusSearchOut');
   if (out) out.innerHTML = clientCustomsSearchHtml();
 }
-function clientCustomsPick(model) {
+function clientCustomsPick(model, trim) {
   CLIENT.cusModel = model;
+  CLIENT.cusTrim = trim || '';
   var out = $('clCusPickOut');
   if (out) {
-    out.innerHTML = clientCustomsEstHtml(model, '', '');
+    out.innerHTML = clientCustomsEstHtml(model, CLIENT.cusTrim, '');
     out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 }
@@ -7605,7 +7847,7 @@ function clientCustomsHtml() {
     '" oninput="clientCustomsSearchInput(this.value)">' +
     '<div id="clCusSearchOut">' + clientCustomsSearchHtml() + '</div>' +
     '<div id="clCusPickOut">' +
-    (CLIENT.cusModel ? clientCustomsEstHtml(CLIENT.cusModel, '', '') : '') +
+    (CLIENT.cusModel ? clientCustomsEstHtml(CLIENT.cusModel, CLIENT.cusTrim || '', '') : '') +
     '</div>' +
     '<a class="tool-btn" style="display:block;text-align:center;text-decoration:none;font-size:1.15em;padding:16px" target="_blank" rel="noopener" href="' +
     esc(alcesUrl) + '">' + ct('alcesBtn') + '</a>' +

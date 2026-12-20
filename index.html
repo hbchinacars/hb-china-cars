@@ -7078,7 +7078,7 @@ function partnerCustomsEstHtml() {
   return '<p class="hint">🛃 جمركة كل موديل بالتقريب بطريقة ALCES: ' +
     'الأعلى بين الفاتورة والقيمة المرجعية FOB (Autres pays = الصين) بصرف ALCES الرسمي (الشحن ما يدخلش في الجمركة)، DD + CS 3% + ' +
     'TIC فوق 1800 + TVA 19%، مستعملة أقل من 3 سنوات بالتخفيض، ' +
-    '+ البور والترانزيتار. تقدير برك، الدقيقة في ALCES.</p>' +
+    'تقدير حقوق الجمارك برك، الدقيقة في ALCES.</p>' +
     '<label>الموديل</label><select class="tool-input" id="estModel" ' +
     'onchange="partnerCustomsEstPrefill()">' +
     models.map(function (model) {
@@ -7100,8 +7100,6 @@ function partnerCustomsEstHtml() {
     '<input class="tool-input" id="estRate" type="number" ' +
     'inputmode="decimal" step="any" value="' +
     (parseNum(m['صرف ALCES الرسمي (دج/دولار)']) || 139.6824) + '">' +
-    numInput('estPort', 'البور + الترانزيتار عنابة (دج)',
-      parseNum(m['البور + الترانزيتار الافتراضي (دج)']) || 20000000) +
     '<button class="tool-btn" type="button" ' +
     'onclick="partnerCustomsEstCalc()">احسب الجمركة بالتقريب</button>' +
     '<div id="estOut"></div>';
@@ -7126,7 +7124,7 @@ function partnerCustomsEstCalc() {
   if (!model || !out) return;
   var info = alcesEngineInfo(model);
   var invoice = valOf('estInvoice');
-  var rate = valOf('estRate'), port = valOf('estPort');
+  var rate = valOf('estRate');
   if (!(invoice > 0) || !(rate > 0)) {
     out.innerHTML = '<p class="hint">حط الفاتورة بالدولار وصرف ' +
       'ALCES، ولا اختار موديل عندو سعر في السوق الصينية.</p>';
@@ -7140,7 +7138,7 @@ function partnerCustomsEstCalc() {
   out.innerHTML = '<p class="hint">المحرك من الفيش: ' +
     esc(info.engine) + '</p>' + info.variants.map(function (v) {
     var cv = customsValueWithRef(model, v, invoice * rate, rate);
-    var est = alcesEstimate(cv.valueDzd, rate, v, port);
+    var est = alcesEstimate(cv.valueDzd, rate, v, 0);
     if (!est) return '';
     return '<div class="alert alert-warn"><b>' + esc(v.label) +
       '</b> · الشريحة: ' + esc(est.rates.bracket) +
@@ -7158,10 +7156,7 @@ function partnerCustomsEstCalc() {
       'جمركة مستعملة أقل من 3 سنوات: <b>' +
       fmtNum(est.dutiesUsed) + ' دج</b> (' +
       alcesPartsText(est.usedParts) + ')<br>' +
-      '+ البور والترانزيتار ' + fmtNum(est.portTrans) + ' دج<br>' +
-      'المجموع بالتقريب جديدة: <b>' + fmtNum(est.totalNew) +
-      ' دج</b><br>المجموع بالتقريب مستعملة: <b>' +
-      fmtNum(est.totalUsed) + ' دج</b>' +
+      '<br>حقوق الجمارك برك، بلا بور ولا ترانزيتار.' +
       (v.cc > 1800
         ? '<br>⚠️ فوق 1800 سم³ الجمركة تقفز بزاف (TIC 60%).' : '') +
       '</div>';
@@ -7169,7 +7164,7 @@ function partnerCustomsEstCalc() {
     (info.verifyNote
       ? '<p class="hint">⚠️ ' + esc(info.verifyNote) + '</p>' : '') +
     '<p class="hint">⚠️ تقدير برك، الدقيقة في محاكاة ALCES ' +
-    'والترانزيتار يؤكدها.</p>';
+    'والفريق يؤكدها.</p>';
 }
 function clientCustomsSearchHtml() {
   var q = String(CLIENT.cusQuery || '').trim();

@@ -2922,7 +2922,7 @@ var CLIENT = {
 };
 var CLIENT_T = {
   dz: {
-    portal: 'مصلحة الزبائن', mycar: '🚗 سيارتي', order: '🛒 طلب سيارة',
+    portal: 'مصلحة الزبائن', mycar: '🚗 سيارتي', customsTab: '🧾 الجمركة', order: '🛒 طلب سيارة',
     parts: '🔧 قطع غيار', faq: '❓ أسئلة شائعة', contact: '💬 تواصل معانا', place: '📍 المكتب والشاوروم',
     loginTitle: 'مرحبا بيك في مصلحة الزبائن', phone: 'رقم الهاتف',
     loginBtn: 'ادخل',
@@ -2981,8 +2981,9 @@ var CLIENT_T = {
     cusValue: 'القيمة الجمركية', cusDutiesNew: 'جمركة جديدة',
     cusDutiesUsed: 'جمركة مستعملة أقل من 3 سنوات',
     cusSrcCatalog: 'السعر من كتالوج HB China Cars، تقدر تبدلو',
-    cusSrcCn: 'السعر أحسن سعر لقيناه في السوق الصينية، تقدر تبدلو',
-    cusNoPrice: 'السعر عند الطلب — ما نقدروش نحسبو الجمركة حتى يتعرف سعر السيارة.',
+    cusSrcCn: 'السعر أحسن سعر سيارة جديدة لقيناه في السوق الصينية، تقدر تبدلو',
+    cusSrcRef: 'الفاتورة من القيمة المرجعية FOB تاع الجمارك (Autres pays = الصين) — هادي هي لي تحسب بيها الجمارك، تقدر تبدلها',
+    cusNoPrice: 'السعر عند الطلب — فاتورة سيارة جديدة مازال تتحقق، ما نقدروش نحسبو الجمركة حتى تتعرف.',
     cusEngine: 'المحرك من الفيش', cusBracket: 'الشريحة',
     cusOver1800: '⚠️ فوق 1800 سم³ الجمركة تقفز بزاف (TIC 60%).',
     cusVerify: 'تتحقق في ALCES', cusHs: 'كود SH',
@@ -3000,7 +3001,7 @@ var CLIENT_T = {
     priceToday: 'سعر اليوم', savedLogin: 'راك مسجل، مرحبا بيك من جديد 👋', pickupPlace: 'مكان الاستلام', elEulma: 'العلمة (المكتب)', port: 'الميناء', checklist: 'قائمة الأوراق — علّم كل وحدة وجدتها', doc1: 'فوطوكوبي باسبور أو كارت ناسيونال (وحدة برك)', doc2: 'شهادة إقامة', changePhone: '📱 بدّل رقم هاتفي', newPhone: 'رقم الهاتف الجديد', arrivedToday: 'واش وصل اليوم', favorites: 'المفضلة', noArrived: 'مازال ما وصل والو اليوم، عاود غدوة إن شاء الله', noFav: 'مازال ما حفظت حتى سيارة، اضغط 🤍 على اللي تعجبك', year: 'السنة', budget: 'عندي ميزانية، واش نقدر نجيب؟', budgetPh: 'الميزانية (دج) مثال 3000000', budgetNone: 'ما كاش سيارة بسعر مسجل في هاذ الميزانية، تواصل معانا نلقاولك', missingCar: 'ما لقيتش السيارة اللي تحوس عليها؟ اطلبها', missingPh: 'اسم السيارة والموديل والسنة', groupPrice: 'سعر المجموعة', groupFrom: 'من', carsWord: 'سيارات', qtyCars: 'عدد السيارات (للمجموعة)', weekly: 'عروض الشركة المتوفرة', weeklyNone: 'ما كاش سيارات متوفرة دروك، عاود شوف قريب', availInChina: 'متوفرة عندنا في الصين', availAsk: '💬 اسأل عليها في واتساب', preShip: 'طلبك مسجل عندنا، السيارة مازال ما تشحنتش. كي تتشحن يتبدل التتبع هنا وحدو', orderReceived: 'تاريخ الطلب', faqSearch: 'اكتب سؤالك، نجاوبوك دروك… مثال: الأوراق، الجمركة، العربون', faqNone: 'ما لقينا حتى جواب، ابعث سؤالك للفريق', signPickup: '✍️ أكد الاستلام بالتوقيع', signHere: 'وقّع هنا بصبعك', clearSign: 'امسح', confirmPickup: 'أكدت، استلمت السيارة', pickupDone: '✅ أكدت الاستلام بالتوقيع'
   },
   fr: {
-    portal: 'Espace client', mycar: '🚗 Ma voiture', order: '🛒 Commander',
+    portal: 'Espace client', mycar: '🚗 Ma voiture', customsTab: '🧾 Douane', order: '🛒 Commander',
     parts: '🔧 Pièces', faq: '❓ Questions', contact: '💬 Contact', place: '📍 Bureau et showroom',
     loginTitle: "Bienvenue à l'espace client", phone: 'Numéro de téléphone',
     loginBtn: 'Entrer',
@@ -3061,8 +3062,9 @@ var CLIENT_T = {
     cusValue: 'Valeur en douane', cusDutiesNew: 'Droits neuf',
     cusDutiesUsed: 'Droits occasion moins de 3 ans',
     cusSrcCatalog: 'Prix du catalogue HB China Cars, modifiable',
-    cusSrcCn: 'Meilleur prix trouvé sur le marché chinois, modifiable',
-    cusNoPrice: "Prix sur demande — impossible d'estimer sans le prix de la voiture.",
+    cusSrcCn: 'Meilleur prix voiture neuve trouvé sur le marché chinois, modifiable',
+    cusSrcRef: 'Facture depuis la valeur de référence FOB des douanes (Autres pays = Chine), modifiable',
+    cusNoPrice: "Prix sur demande — facture voiture neuve à vérifier, estimation impossible sans le prix.",
     cusEngine: 'Moteur (fiche)', cusBracket: 'Tranche',
     cusOver1800: '⚠️ Plus de 1800 cm³: les droits explosent (TIC 60%).',
     cusVerify: 'à vérifier sur ALCES', cusHs: 'Code SH',
@@ -3082,7 +3084,7 @@ var CLIENT_T = {
     priceToday: "Prix d'aujourd'hui", savedLogin: 'Vous êtes connecté, bon retour 👋', pickupPlace: "Lieu de récupération", elEulma: "El Eulma (bureau)", port: "Au port", checklist: "Documents — cochez chacun", doc1: "Photocopie passeport OU carte d'identité (un seul)", doc2: "Certificat de résidence", changePhone: "📱 Changer mon numéro", newPhone: "Nouveau numéro", arrivedToday: "Arrivées du jour", favorites: "Favoris", noArrived: "Rien de nouveau aujourd'hui, revenez demain", noFav: "Aucun favori pour le moment", year: "Année", budget: "J'ai un budget, que puis-je avoir ?", budgetPh: "Budget (DZD)", budgetNone: "Aucune voiture à ce budget pour le moment", missingCar: "Voiture introuvable ? Demandez-la", missingPh: "Modèle et année", groupPrice: "Prix de groupe", groupFrom: "dès", carsWord: "voitures", qtyCars: "Nombre de voitures (groupe)", weekly: "Offres disponibles de l'entreprise", weeklyNone: "Aucune voiture disponible pour le moment", availInChina: "Disponible chez nous en Chine", availAsk: "💬 Demander sur WhatsApp", preShip: "Commande enregistrée, voiture pas encore expédiée. Le suivi se mettra à jour ici", orderReceived: "Date de commande", faqSearch: "Écrivez votre question… documents, douane, acompte", faqNone: "Aucune réponse, écrivez à l'équipe", signPickup: "✍️ Confirmer la réception par signature", signHere: "Signez ici au doigt", clearSign: "Effacer", confirmPickup: "Je confirme la réception", pickupDone: "✅ Réception confirmée par signature"
   },
   en: {
-    portal: 'Customer service', mycar: '🚗 My car', order: '🛒 Order a car',
+    portal: 'Customer service', mycar: '🚗 My car', customsTab: '🧾 Customs', order: '🛒 Order a car',
     parts: '🔧 Spare parts', faq: '❓ FAQ', contact: '💬 Contact us', place: '📍 Office & showroom',
     loginTitle: 'Welcome to customer service', phone: 'Phone number',
     loginBtn: 'Enter',
@@ -3143,8 +3145,9 @@ var CLIENT_T = {
     cusValue: 'Customs value', cusDutiesNew: 'New-car duties',
     cusDutiesUsed: 'Used under 3 years duties',
     cusSrcCatalog: 'Price from HB China Cars catalog, editable',
-    cusSrcCn: 'Best price found on the Chinese market, editable',
-    cusNoPrice: 'Price on request — cannot estimate customs without the car price.',
+    cusSrcCn: 'Best new-car price found on the Chinese market, editable',
+    cusSrcRef: 'Invoice from the customs FOB reference value (Autres pays = China), editable',
+    cusNoPrice: 'Price on request — new-car invoice still to verify, cannot estimate customs yet.',
     cusEngine: 'Engine (sheet)', cusBracket: 'Bracket',
     cusOver1800: '⚠️ Over 1800 cc duties jump a lot (TIC 60%).',
     cusVerify: 'verify on ALCES', cusHs: 'HS code',
@@ -3325,7 +3328,7 @@ var CLIENT_FAQ = {
      'مبلغ العربون يتبدل حسب السيارة والاتفاق مع الفريق، ما كاش مبلغ واحد لكل السيارات. الفريق يقولك المبلغ وطريقة الدفع في واتساب من الأرقام الرسمية اللي في هاد الصفحة برك، ومن بعد صوّر الوصل وابعتو في واتساب لنفس الرقم الرسمي والفريق يؤكد الاستلام. ما تخلص حتى واحد آخر بلا ما تأكد مع الفريق.',
      'عربون تسبيق نخلص دفع تسليك خلاص وصل مبلغ'],
     ['الجمركة شحال تقريبًا وكيفاش تتحسب؟',
-     'الجمركة تاع الجمارك تتبدل حسب قيمة السيارة وجديدة ولا مستعملة وسعة المحرك. في «عروض الشركة المتوفرة» لتحت حوّس على سيارتك بالاسم في حاسبة الجمركة: يخرجلك تقدير جديدة ومستعملة من قاعدة السيارات تاعنا بطريقة ALCES، والدقيقة تتحسب في محاكاة ALCES الرسمية. سعر السيارة والشحن وحدو والجمركة وحدها، والفريق يؤكدلك المبلغ قبل أي التزام.',
+     'الجمركة تاع الجمارك تتبدل حسب قيمة السيارة وجديدة ولا مستعملة وسعة المحرك. روح لخانة «🧾 الجمركة» وحوّس على سيارتك بالاسم في حاسبة الجمركة: يخرجلك تقدير جديدة ومستعملة من قاعدة السيارات تاعنا بطريقة ALCES، والدقيقة تتحسب في محاكاة ALCES الرسمية. سعر السيارة والشحن وحدو والجمركة وحدها، والفريق يؤكدلك المبلغ قبل أي التزام.',
      'جمركة ديوانة شحال تكلف تتحسب حساب رسوم ضرائب تقدير'],
     ['واش الفرق بين جديدة ومستعملة أقل من 3 سنوات؟',
      'الجديدة تجي بوثيقة COC والمستعملة بـGreen Book، والجمركة تتبدل بيناتهم (المستعملة عادة أقل). المستعملة لازم تكون أقل من 3 سنوات وحالتها وكيلومتراجها يتشافوا قبل الشراء، وقوانين الاستيراد تقدر تتبدل. قبل ما تطلب، الفريق يؤكدلك واش مسموح وواش تكلف كل وحدة بالضبط.',
@@ -4025,7 +4028,7 @@ function clientLoadCatalog() {
   var payload = {};
   clientRun('clientCatalog', [payload], function (res) {
     CLIENT.catalog = res;
-    if (CLIENT.tab === 'weekly') renderClient();
+    if (CLIENT.tab === 'weekly' || CLIENT.tab === 'customs') renderClient();
   });
 }
 function clientSetLang(lang) {
@@ -4050,7 +4053,8 @@ function renderClient() {
   var tabs = isShare
     ? [['mycar', ct('mycar')], ['faq', ct('faq')], ['contact', ct('contact')]]
     : [['mycar', ct('mycar')], ['weekly', '🎁 ' + ct('weekly')],
-       ['parts', ct('parts')], ['faq', ct('faq')],
+       ['customs', ct('customsTab')], ['parts', ct('parts')],
+       ['faq', ct('faq')],
        ['place', ct('place')], ['contact', ct('contact')]];
   if (isShare && ['mycar', 'faq', 'contact'].indexOf(CLIENT.tab) === -1) {
     CLIENT.tab = 'mycar';
@@ -4073,6 +4077,10 @@ function renderClient() {
   } else if (CLIENT.tab === 'order') html += clientCatalogHtml();
   else if (CLIENT.tab === 'weekly') {
     html += CLIENT.catalog ? clientWeeklyHtml() : loadingHtml(ct('loading'));
+  } else if (CLIENT.tab === 'customs') {
+    html += CLIENT.catalog
+      ? clientCustomsHtml() + clientWhatsappHtml()
+      : loadingHtml(ct('loading'));
   }
   else if (CLIENT.tab === 'parts') html += clientPartsHtml();
   else if (CLIENT.tab === 'faq') html += clientFaqHtml();
@@ -6351,7 +6359,6 @@ function clientWeeklyHtml() {
     '213560156005';
   if (CLIENT.availDetail != null && cars[CLIENT.availDetail]) {
     var detail = clientAvailDetailHtml(cars[CLIENT.availDetail], wa);
-    if (CLIENT.catalog) detail += clientCustomsHtml();
     return detail + clientWhatsappHtml();
   }
   var html = '<div class="card"><h2>🎁 ' + ct('weekly') + '</h2>' +
@@ -6398,8 +6405,7 @@ function clientWeeklyHtml() {
     }).join('') + '</div></div></div>';
   }
   html += '</div>' + clientTodayOffersHtml(wa);
-  // حاسبة الجمركة كانت في تبويب طلب سيارة المحذوف: تبقى هنا لتحت.
-  if (CLIENT.catalog) html += clientCustomsHtml();
+  // الجمركة عندها خانة وحدها «🧾 الجمركة» (طلب عبدو 2026-12-20)، ماشي هنا.
   return html + clientWhatsappHtml();
 }
 function clientCatalogHtml() {
@@ -7179,18 +7185,31 @@ function clientCnBestFor(model) {
   var best = null;
   list.forEach(function (e) {
     if (alcesModelMatch(e.model, model) && e.priceUsd > 0 &&
+        String(e.kind || '').indexOf('جديدة') !== -1 &&
+        String(e.kind || '').indexOf('مستعملة') === -1 &&
         (!best || e.priceUsd < best.priceUsd)) best = e;
   });
   return best;
 }
-/** مصدر الفاتورة: سعر الكتالوج (دج) إذا حطو عبدو، وإلا أحسن
- *  سعر في السوق الصينية (دولار)، وإلا السعر عند الطلب. */
+/** مصدر الفاتورة: ديما سيارة جديدة. سعر الكتالوج (دج) إذا حطو
+ *  عبدو، وإلا الأعلى بين أحسن سعر جديدة في السوق الصينية
+ *  والقيمة المرجعية FOB تاع الجمارك («Autres pays» = الصين،
+ *  الجداول لي بعثها عبدو) — هادو هوما الأسعار لي تحسب بيهم
+ *  الجمارك. ما كاش جديدة وما كاش مرجعية = بلا فاتورة افتراضية
+ *  (مازال تتحقق)، ما نخترعوش رقم وما نستعملوش سعر مستعملة. */
 function clientCustomsSource(model, trim, color) {
   var p = clientPriceCalc(model, trim || '', color || '');
   if (p.price > 0) {
     return { amount: p.price, currency: 'DZD', source: 'catalog' };
   }
   var cn = clientCnBestFor(model);
+  var info = alcesEngineInfo(model);
+  var ref = info.variants.length
+    ? customsRefFor(model, info.variants[0]) : null;
+  if (ref && (!cn || ref.usd > cn.priceUsd)) {
+    return { amount: ref.usd, currency: 'USD', source: 'ref',
+      ref: ref, cn: cn };
+  }
   if (cn) {
     return { amount: cn.priceUsd, currency: 'USD', source: 'cn',
       cn: cn };
@@ -7255,6 +7274,7 @@ function clientCustomsEstHtml(model, trim, color) {
     fmtNum(src.amount) + ' ' + src.currency + '</b></div>' +
     '<p class="hint">' +
     (src.source === 'catalog' ? ct('cusSrcCatalog')
+      : src.source === 'ref' ? ct('cusSrcRef')
       : ct('cusSrcCn') + (src.cn
         ? ' (' + esc(src.cn.model) + ' ' + esc(src.cn.year) + ' · ' +
           esc(src.cn.city) + ' · ' + esc(src.cn.source) + ' ' +
@@ -7317,7 +7337,9 @@ function clientCustomsGridLine(model) {
 function partnerCnBestFor(model) {
   var items = ((state.chineseMarket || {}).items || []).filter(
     function (x) {
-      return x.bestForModel && x.yearInRange &&
+      return x.yearInRange &&
+        String(x.kind || '').indexOf('جديدة') !== -1 &&
+        String(x.kind || '').indexOf('مستعملة') === -1 &&
         alcesModelMatch(x.model, model) && x.equivalentUsd > 0;
     });
   items.sort(function (a, b) {
@@ -7342,10 +7364,10 @@ function partnerCustomsEstHtml() {
         '</option>';
     }).join('') + '</select>' +
     '<div id="estSrc" class="hint">' +
-    (cn ? 'أحسن سعر في السوق الصينية: ' + fmtNum(cn.equivalentUsd) +
+    (cn ? 'أحسن سعر سيارة جديدة في السوق الصينية: ' + fmtNum(cn.equivalentUsd) +
       ' دولار (' + esc(cn.model) + ' ' + esc(cn.year) + ' · ' +
       esc(cn.city) + ' · ' + esc(cn.source) + ' ' + esc(cn.date) + ')'
-      : 'ما كاش سعر في السوق الصينية لهاد الموديل، حط الفاتورة بيدك.') +
+      : 'ما كاش سعر سيارة جديدة في السوق الصينية لهاد الموديل، حط فاتورة الجديدة بيدك (المستعملة ما تدخلش).') +
     '</div>' +
     numInput('estInvoice', 'الفاتورة (دولار)',
       cn ? cn.equivalentUsd : '') +
@@ -7362,13 +7384,21 @@ function partnerCustomsEstHtml() {
 function partnerCustomsEstPrefill() {
   var model = textOf('estModel');
   var cn = partnerCnBestFor(model);
+  if (!cn) {
+    var info0 = alcesEngineInfo(model);
+    var ref0 = info0.variants.length
+      ? customsRefFor(model, info0.variants[0]) : null;
+    if (ref0) cn = { equivalentUsd: ref0.usd, model: model,
+      year: 'مرجعية FOB', city: 'Autres pays = الصين',
+      source: 'جداول الجمارك 2025', date: '' };
+  }
   var src = $('estSrc'), inv = $('estInvoice');
   if (src) {
     src.textContent = cn
-      ? 'أحسن سعر في السوق الصينية: ' + fmtNum(cn.equivalentUsd) +
+      ? 'أحسن سعر سيارة جديدة في السوق الصينية: ' + fmtNum(cn.equivalentUsd) +
         ' دولار (' + cn.model + ' ' + cn.year + ' · ' + cn.city +
         ' · ' + cn.source + ' ' + cn.date + ')'
-      : 'ما كاش سعر في السوق الصينية لهاد الموديل، حط الفاتورة بيدك.';
+      : 'ما كاش سعر سيارة جديدة في السوق الصينية لهاد الموديل، حط فاتورة الجديدة بيدك (المستعملة ما تدخلش).';
   }
   if (inv) inv.value = cn ? cn.equivalentUsd : '';
   partnerCustomsEstCalc();

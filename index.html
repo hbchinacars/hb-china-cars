@@ -2579,7 +2579,8 @@ function alcesFicheFor(model) {
  *  النتائج كامل تبان، بلا حد يخبي. */
 
 var CAR_ALIASES = {
- 'كولراي':'coolray','تيقو':'tiggo','تيغو':'tiggo','جيلي':'geely',
+ 'كولراي':'coolray','binyue':'coolray','بينيو':'coolray',
+ 'بينيوي':'coolray','manuel':'مانيال','manual':'مانيال','تيقو':'tiggo','تيغو':'tiggo','جيلي':'geely',
  'شيري':'chery','جيتور':'jetour','شانغان':'changan','تشانغان':'changan',
  'هافال':'haval','تانك':'tank','كايي':'kaiyi','ليفان':'livan',
  'امجي':'mg','روي':'roewe','بيوايدي':'byd','زيكر':'zeekr',
@@ -7209,8 +7210,14 @@ function clientPrintFiche(model) {
     '<p style="text-align:center;font-weight:900">HB China Cars — بيع و شحن السيارات</p>');
 }
 function alcesModelMatch(a, b) {
-  var x = String(a || '').trim().toLowerCase().replace(/\s+/g, ' ');
-  var y = String(b || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  // Abdou 2026-12-20: Binyue manuel هي نفسها Coolray مانيال.
+  var normAlias = function (v) {
+    return String(v || '').trim().toLowerCase().replace(/\s+/g, ' ')
+      .replace(/\bbinyue\b/g, 'coolray')
+      .replace(/\b(manuel|manual)\b/g, 'مانيال');
+  };
+  var x = normAlias(a);
+  var y = normAlias(b);
   if (!x || !y) return false;
   if (x === y) return true;
   return x.slice(-(y.length + 1)) === ' ' + y ||

@@ -2870,6 +2870,20 @@ function alcesRatesFor(variant) {
  *  المجموع مع البور والترانزيتار (عنابة، عند الشركاء برك).
  *  كل رسم يتنقص للصحيح كيما ALCES. */
 
+/* TVN ضريبة السيارة الجديدة (قانون الطابع 147 sexies،
+ *  customs-rules-algeria.md): للجديدة برك حسب السعة،
+ *  المستعملة أقل من 3 سنوات بلا TVN. كهربائية/سعة مجهولة:
+ *  null = مازال تتحقق، ما نفترضوش الإعفاء. */
+function tvnForVariant(variant) {
+  if (!variant || !variant.cc || variant.kind === 'ev') return null;
+  var cc = variant.cc;
+  if (cc <= 800) return 100000;
+  if (cc <= 1600) return 150000;
+  if (cc <= 1800) return 250000;
+  if (cc <= 2000) return 450000;
+  if (cc <= 2500) return 1200000;
+  return 1600000;
+}
 function alcesEstimate(invoiceDzd, rate, variant, portTrans) {
   var r = alcesRatesFor(variant);
   if (!r || !(invoiceDzd > 0) || !(rate > 0)) return null;
@@ -2891,11 +2905,13 @@ function alcesEstimate(invoiceDzd, rate, variant, portTrans) {
   var sum = function (list) {
     return list.reduce(function (a, p) { return a + p.amount; }, 0);
   };
-  var dutiesNew = sum(newParts), dutiesUsed = sum(usedParts);
+  var tvn = tvnForVariant(variant);
+  var dutiesNew = sum(newParts) + (tvn || 0);
+  var dutiesUsed = sum(usedParts);
   var port = Math.max(portTrans || 0, 0);
   return { value: Math.round(value), rates: r, variant: variant,
     newParts: newParts, usedParts: usedParts,
-    dutiesNew: dutiesNew, dutiesUsed: dutiesUsed,
+    dutiesNew: dutiesNew, dutiesUsed: dutiesUsed, tvn: tvn,
     totalNew: dutiesNew + port, totalUsed: dutiesUsed + port,
     portTrans: port };
 }
@@ -2979,7 +2995,8 @@ var CLIENT_T = {
     cusEstTitle: '🛃 الجمركة بالتقريب (طريقة ALCES)', cusInvoice: 'الفاتورة', cusRate: 'صرف ALCES الرسمي (دج/دولار)',
     cusRateDate: 'بتاريخ', cusRateChanges: 'يتبدل، تأكد منو في ALCES',
     cusValue: 'القيمة الجمركية', cusDutiesNew: 'جمركة جديدة',
-    cusDutiesUsed: 'جمركة مستعملة أقل من 3 سنوات',
+    cusDutiesUsed: 'جمركة مستعملة أقل من 3 سنوات', cusDetails: 'التفاصيل', cusTvn: 'ضريبة السيارة الجديدة',
+    cusTvnVerify: 'ضريبة السيارة الجديدة مازال تتحقق (السعة/الكهربائية) — ما دخلتش في المجموع',
     cusSrcCatalog: 'السعر من كتالوج HB China Cars، تقدر تبدلو',
     cusSrcCn: 'السعر أحسن سعر سيارة جديدة لقيناه في السوق الصينية، تقدر تبدلو',
     cusSrcRef: 'الفاتورة من القيمة المرجعية FOB تاع الجمارك (Autres pays = الصين) — هادي هي لي تحسب بيها الجمارك، تقدر تبدلها',
@@ -3060,7 +3077,8 @@ var CLIENT_T = {
     cusEstTitle: '🛃 Dédouanement approximatif (méthode ALCES)', cusInvoice: 'Facture', cusRate: 'Taux officiel ALCES (DZD/USD)',
     cusRateDate: 'au', cusRateChanges: 'il change, vérifiez sur ALCES',
     cusValue: 'Valeur en douane', cusDutiesNew: 'Droits neuf',
-    cusDutiesUsed: 'Droits occasion moins de 3 ans',
+    cusDutiesUsed: 'Droits occasion moins de 3 ans', cusDetails: 'Détails', cusTvn: 'Taxe véhicule neuf',
+    cusTvnVerify: 'Taxe véhicule neuf à vérifier (cylindrée/électrique) — non incluse dans le total',
     cusSrcCatalog: 'Prix du catalogue HB China Cars, modifiable',
     cusSrcCn: 'Meilleur prix voiture neuve trouvé sur le marché chinois, modifiable',
     cusSrcRef: 'Facture depuis la valeur de référence FOB des douanes (Autres pays = Chine), modifiable',
@@ -3143,7 +3161,8 @@ var CLIENT_T = {
     cusEstTitle: '🛃 Approximate customs (ALCES method)', cusInvoice: 'Invoice', cusRate: 'Official ALCES rate (DZD/USD)',
     cusRateDate: 'as of', cusRateChanges: 'it changes, check on ALCES',
     cusValue: 'Customs value', cusDutiesNew: 'New-car duties',
-    cusDutiesUsed: 'Used under 3 years duties',
+    cusDutiesUsed: 'Used under 3 years duties', cusDetails: 'Details', cusTvn: 'New-car tax',
+    cusTvnVerify: 'New-car tax still to verify (engine size/electric) — not included in the total',
     cusSrcCatalog: 'Price from HB China Cars catalog, editable',
     cusSrcCn: 'Best new-car price found on the Chinese market, editable',
     cusSrcRef: 'Invoice from the customs FOB reference value (Autres pays = China), editable',
@@ -7240,17 +7259,35 @@ function clientCustomsEstOutHtml(model, invoice, currency, rate) {
     var cv = customsValueWithRef(model, v, invoiceDzd, rate);
     var est = alcesEstimate(cv.valueDzd, rate, v, 0);
     if (!est) return '';
+    var big = 'font-size:1.45em;font-weight:800;line-height:1.7';
+    var small = 'font-size:.85em;line-height:1.9;opacity:.85';
+    function partLines(parts) {
+      return parts.map(function (x) {
+        return x.name + ' ' + x.pct + '%: ' + fmtNum(x.amount) +
+          ' DZD<br>';
+      }).join('');
+    }
     return '<div class="alert alert-warn">' +
-      '<b>' + esc(v.label) + '</b> · ' + ct('cusBracket') + ': ' +
-      esc(est.rates.bracket) +
-      (est.rates.hs ? ' · ' + ct('cusHs') + ' ' + est.rates.hs
-        : ' · ' + ct('cusHs') + ' ' + ct('cusVerify')) + '<br>' +
-      ct('cusValue') + ': <b>' + fmtNum(est.value) + ' DZD</b><br>' +
-      ct('cusDutiesNew') + ': <b>' + fmtNum(est.dutiesNew) +
-      ' DZD</b> (' + alcesPartsText(est.newParts) + ')<br>' +
-      ct('cusDutiesUsed') + ': <b>' + fmtNum(est.dutiesUsed) +
-      ' DZD</b> (' + alcesPartsText(est.usedParts) + ')' +
-      (v.cc > 1800 ? '<br>' + ct('cusOver1800') : '') + '</div>';
+      '<div style="' + big + '">' + ct('cusDutiesNew') + ': ' +
+      fmtNum(est.dutiesNew) + ' DZD</div>' +
+      '<div style="' + big + '">' + ct('cusDutiesUsed') + ': ' +
+      fmtNum(est.dutiesUsed) + ' DZD</div>' +
+      (v.cc > 1800 ? '<div>' + ct('cusOver1800') + '</div>' : '') +
+      (est.tvn == null
+        ? '<div>⚠️ ' + ct('cusTvnVerify') + '</div>' : '') +
+      '<details><summary style="cursor:pointer">' +
+      ct('cusDetails') + '</summary><div style="' + small + '">' +
+      esc(v.label) + '<br>' +
+      ct('cusBracket') + ': ' + esc(est.rates.bracket) + '<br>' +
+      ct('cusHs') + ': ' +
+      (est.rates.hs ? est.rates.hs : ct('cusVerify')) + '<br>' +
+      ct('cusValue') + ': ' + fmtNum(est.value) + ' DZD<br>' +
+      ct('cusDutiesNew') + ':<br>' + partLines(est.newParts) +
+      (est.tvn != null
+        ? ct('cusTvn') + ': ' + fmtNum(est.tvn) + ' DZD<br>'
+        : ct('cusTvn') + ': ' + ct('cusVerify') + '<br>') +
+      ct('cusDutiesUsed') + ':<br>' + partLines(est.usedParts) +
+      '</div></details></div>';
   }).join('') +
     (info.verifyNote
       ? '<p class="hint">⚠️ ' + esc(info.verifyNote) + '</p>' : '');
@@ -7425,26 +7462,47 @@ function partnerCustomsEstCalc() {
     var cv = customsValueWithRef(model, v, invoice * rate, rate);
     var est = alcesEstimate(cv.valueDzd, rate, v, 0);
     if (!est) return '';
-    return '<div class="alert alert-warn"><b>' + esc(v.label) +
-      '</b> · الشريحة: ' + esc(est.rates.bracket) +
-      (est.rates.hs ? ' · كود SH ' + est.rates.hs
-        : ' · كود SH يتحقق في ALCES') + '<br>' +
-      'القيمة الجمركية: <b>' + fmtNum(est.value) + ' دج</b>' +
-      (cv.ref ? '<br>القيمة المرجعية FOB (Autres pays = الصين): <b>' +
-        fmtNum(cv.ref.usd) + ' دولار</b> (' + esc(cv.ref.brand) + ' ' +
-        esc(cv.ref.model) + ' ' + cv.ref.cc + ' ' + cv.ref.fuel +
-        ', 2025)' + (cv.refApplied
-          ? ' — تحسبت على المرجعية خاطر أعلى من الفاتورة'
-          : ' — الفاتورة أعلى، تحسبت على الفاتورة') : '') + '<br>' +
-      'جمركة جديدة: <b>' + fmtNum(est.dutiesNew) + ' دج</b> (' +
-      alcesPartsText(est.newParts) + ')<br>' +
-      'جمركة مستعملة أقل من 3 سنوات: <b>' +
-      fmtNum(est.dutiesUsed) + ' دج</b> (' +
-      alcesPartsText(est.usedParts) + ')<br>' +
-      '<br>حقوق الجمارك برك، بلا بور ولا ترانزيتار.' +
+    var big = 'font-size:1.45em;font-weight:800;line-height:1.7';
+    var small = 'font-size:.85em;line-height:1.9;opacity:.85';
+    function partLines(parts) {
+      return parts.map(function (x) {
+        return x.name + ' ' + x.pct + '%: ' + fmtNum(x.amount) +
+          ' دج<br>';
+      }).join('');
+    }
+    return '<div class="alert alert-warn">' +
+      '<div style="' + big + '">جمركة جديدة: ' +
+      fmtNum(est.dutiesNew) + ' دج</div>' +
+      '<div style="' + big + '">جمركة مستعملة أقل من 3 سنوات: ' +
+      fmtNum(est.dutiesUsed) + ' دج</div>' +
+      '<div>حقوق الجمارك برك، بلا بور ولا ترانزيتار.</div>' +
       (v.cc > 1800
-        ? '<br>⚠️ فوق 1800 سم³ الجمركة تقفز بزاف (TIC 60%).' : '') +
-      '</div>';
+        ? '<div>⚠️ فوق 1800 سم³ الجمركة تقفز بزاف (TIC 60%).</div>'
+        : '') +
+      (est.tvn == null
+        ? '<div>⚠️ ضريبة السيارة الجديدة مازال تتحقق ' +
+          '(السعة/الكهربائية) — ما دخلتش في المجموع.</div>'
+        : '') +
+      '<details><summary style="cursor:pointer">التفاصيل</summary>' +
+      '<div style="' + small + '">' +
+      esc(v.label) + '<br>' +
+      'الشريحة: ' + esc(est.rates.bracket) + '<br>' +
+      'كود SH: ' +
+      (est.rates.hs ? est.rates.hs : 'يتحقق في ALCES') + '<br>' +
+      'القيمة الجمركية: ' + fmtNum(est.value) + ' دج<br>' +
+      (cv.ref ? 'القيمة المرجعية FOB (Autres pays = الصين): ' +
+        fmtNum(cv.ref.usd) + ' دولار<br>' + esc(cv.ref.brand) + ' ' +
+        esc(cv.ref.model) + ' ' + cv.ref.cc + ' ' + cv.ref.fuel +
+        ', 2025<br>' + (cv.refApplied
+          ? 'تحسبت على المرجعية خاطر أعلى من الفاتورة<br>'
+          : 'الفاتورة أعلى، تحسبت على الفاتورة<br>') : '') +
+      'جمركة جديدة:<br>' + partLines(est.newParts) +
+      (est.tvn != null
+        ? 'ضريبة السيارة الجديدة: ' + fmtNum(est.tvn) + ' دج<br>'
+        : 'ضريبة السيارة الجديدة: مازال تتحقق<br>') +
+      'جمركة مستعملة أقل من 3 سنوات:<br>' +
+      partLines(est.usedParts) +
+      '</div></details></div>';
   }).join('') +
     (info.verifyNote
       ? '<p class="hint">⚠️ ' + esc(info.verifyNote) + '</p>' : '') +

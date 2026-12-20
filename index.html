@@ -5968,6 +5968,22 @@ function clientAvailSetFilter(k, v) {
   CLIENT.availDetail = null;
   renderClient();
 }
+var CLIENT_AVAIL_SEARCH_TIMER = null;
+function clientAvailSearchInput(v) {
+  clientAvailFilterState().q = v;
+  CLIENT.availDetail = null;
+  clearTimeout(CLIENT_AVAIL_SEARCH_TIMER);
+  CLIENT_AVAIL_SEARCH_TIMER = setTimeout(function () {
+    var wrap = document.getElementById('availGridWrap');
+    if (!wrap) { renderClient(); return; }
+    var doc = new DOMParser().parseFromString(clientWeeklyHtml(), 'text/html');
+    var fresh = doc.getElementById('availGridWrap');
+    var freshCount = doc.getElementById('availCount');
+    var count = document.getElementById('availCount');
+    if (fresh) wrap.innerHTML = fresh.innerHTML;
+    if (freshCount && count) count.textContent = freshCount.textContent;
+  }, 250);
+}
 function clientAvailResetFilters() {
   CLIENT.availFilters = null;
   CLIENT.availDetail = null;
@@ -6030,8 +6046,8 @@ function clientAvailFiltersHtml(cars, shown) {
     .sort(function (a, b) { return Number(a) - Number(b); });
   var html = '<div class="avail-filters">' +
     '<div class="avail-filter-wide"><label>🔎 حوّس</label>' +
-    '<input type="search" placeholder="الموديل…" value="' + esc(f.q) +
-    '" oninput="clientAvailSetFilter(\'q\',this.value)"></div>' +
+    '<input id="availSearch" type="search" autocomplete="off" placeholder="الموديل…" value="' + esc(f.q) +
+    '" oninput="clientAvailSearchInput(this.value)"></div>' +
     clientAvailSelect('الموديل', 'model', f.model,
       [['', 'الكل']].concat(models.map(function (m) { return [m, m]; }))) +
     clientAvailSelect('السنة', 'year', f.year,
@@ -6051,7 +6067,7 @@ function clientAvailFiltersHtml(cars, shown) {
        ['expensive', 'الأغلى أولا'], ['newest', 'الأحدث سنة'],
        ['lowkm', 'الأقل كيلومترات']]) +
     '</div>' +
-    '<div class="avail-count-line"><span>🚗 ' + shown + ' / ' +
+    '<div class="avail-count-line"><span id="availCount">🚗 ' + shown + ' / ' +
     cars.length + ' سيارة</span>' +
     '<button class="avail-reset" type="button" ' +
     'onclick="clientAvailResetFilters()">نحي الفلاتر</button></div>';
@@ -6080,7 +6096,8 @@ function clientWeeklyHtml() {
   } else {
     var shownCars = clientAvailFiltered(cars);
     html += '<div class="avail-wrap">' +
-      clientAvailFiltersHtml(cars, shownCars.length);
+      clientAvailFiltersHtml(cars, shownCars.length) +
+      '<div id="availGridWrap">';
     if (!shownCars.length) {
       html += '<div class="avail-empty">ما كاش سيارة بهاد الفلاتر، ' +
         'بدل ولا نحي الفلاتر</div>';
@@ -6113,7 +6130,7 @@ function clientWeeklyHtml() {
         '<span class="client-badge">📍 ' + ct('availInChina') + '</span>' +
         (c.note ? '<p class="hint">' + esc(c.note) + '</p>' : '') +
         '</div></div>';
-    }).join('') + '</div></div>';
+    }).join('') + '</div></div></div>';
   }
   html += '</div>';
   // حاسبة الجمركة كانت في تبويب طلب سيارة المحذوف: تبقى هنا لتحت.

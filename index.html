@@ -6153,7 +6153,7 @@ function clientAvailDetailHtml(c, wa) {
              : ct('priceOnRequest')) + '</div>';
   var rows = [
     ['الموديل', c.model], ['السنة', c.year], ['الفينيسيون', c.trim],
-    ['جديدة / مستعملة', c.kind], ['علبة السرعة', c.gearbox],
+    ['جديدة / مستعملة', c.kind], ['علبة السرعة', clientAvailGearbox(c)],
     ['الكيلومترات', c.mileageText || (clientAvailMileage(c)
       ? fmtNum(clientAvailMileage(c)) + ' كم' : '')],
     ['المحرك', clientAvailEngine(c)],
@@ -6186,6 +6186,10 @@ function clientAvailEngine(c) {
   if (c.engine) return c.engine;
   var m = String(c.note || '').match(/(\d\.\dT?)\s*(بنزين|ديزل|هجين|كهرباء)/);
   return m ? m[1] + ' ' + m[2] : '';
+}
+function clientAvailGearbox(c) {
+  var g = String((c && c.gearbox) || '').trim();
+  return g === 'أوتو' ? 'أوتوماتيك' : g;
 }
 function clientAvailFilterState() {
   if (!CLIENT.availFilters) CLIENT.availFilters = {
@@ -6321,6 +6325,19 @@ function clientAvailFiltersHtml(cars, shown) {
     'onclick="clientAvailResetFilters()">نحي الفلاتر</button></div>';
   return html;
 }
+
+function clientTodayOffersHtml(wa) {
+  var offers=(CLIENT.available&&CLIENT.available.todayOffers)||[];
+  var html='<div class="card"><h2>🎁 عروض اليوم</h2>';
+  if(!offers.length) return html+'<p class="hint">ما كاش عروض اليوم بعد، عاود شوف قريب</p></div>';
+  html+='<div class="avail-grid">'+offers.map(function(c){
+    var title=c.model+(c.trim?' '+c.trim:'')+(c.year?' '+c.year:'');
+    var photos=c.photos&&c.photos.length?c.photos:(c.photo?[c.photo]:[]);
+    var msg='مرحبا، نحوس نسأل على عرض اليوم: '+title;
+    return '<div class="avail-card">'+(photos.length?'<img class="avail-photo" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="clientImgRetry(this)" src="'+esc(clientImgSized(photos[0],800))+'" alt="'+esc(c.model)+'">':'<div class="avail-nophoto">🚗</div>')+'<div class="avail-card-body"><div class="client-price">'+(c.price?fmtNum(c.price)+' '+ct('dzd'):ct('priceOnRequest'))+'</div><h3>'+esc(title)+'</h3><p class="avail-meta">'+esc([c.year,c.mileage?fmtNum(c.mileage)+' كم':'',c.kind,c.condition,c.date].filter(Boolean).join(' • '))+'</p><a class="btn btn-save" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="https://wa.me/'+esc(wa)+'?text='+encodeURIComponent(msg)+'">'+ct('availAsk')+'</a></div></div>';
+  }).join('')+'</div></div>';
+  return html;
+}
 function clientWeeklyHtml() {
   if (!CLIENT.available) {
     clientLoadAvailable();
@@ -6373,14 +6390,14 @@ function clientWeeklyHtml() {
         '<p class="avail-meta">' + esc([
           c.year, c.mileageText || (clientAvailMileage(c)
             ? fmtNum(clientAvailMileage(c)) + ' كم' : ''),
-          clientAvailEngine(c), c.gearbox, c.kind
+          clientAvailEngine(c), clientAvailGearbox(c), c.kind
         ].filter(Boolean).join(' • ')) + '</p>' +
         '<span class="client-badge">📍 ' + ct('availInChina') + '</span>' +
         (c.note ? '<p class="hint">' + esc(c.note) + '</p>' : '') +
         '</div></div>';
     }).join('') + '</div></div></div>';
   }
-  html += '</div>';
+  html += '</div>' + clientTodayOffersHtml(wa);
   // حاسبة الجمركة كانت في تبويب طلب سيارة المحذوف: تبقى هنا لتحت.
   if (CLIENT.catalog) html += clientCustomsHtml();
   return html + clientWhatsappHtml();

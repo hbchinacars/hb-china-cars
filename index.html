@@ -1046,6 +1046,13 @@
   body button:focus-visible,body a:focus-visible,body input:focus-visible,
   body select:focus-visible,body textarea:focus-visible,body summary:focus-visible{outline-color:var(--hb-red)}
 
+
+  /* عدّاد الزوار: خانة صغيرة وواضحة من الفوق */
+  .visitor-top{display:none;width:fit-content;max-width:100%;margin:10px auto 2px;
+    padding:7px 16px;border-radius:999px;background:#fff;color:var(--hb-navy,#003060);
+    border:1.5px solid var(--hb-red,#c82020);box-shadow:0 3px 10px rgba(0,48,96,.14);
+    font-size:15px;font-weight:800;text-align:center;line-height:1.5}
+  .visitor-top.show{display:block}
 </style>
 </head>
 <body>
@@ -1063,13 +1070,13 @@
   <div class="who" id="who"></div>
 </header>
 <main>
+  <div id="visitorCount" class="visitor-top"></div>
   <div id="offlineBanner"></div>
   <div id="errorBox"></div>
   <nav class="chips" id="chips" style="display:none"></nav>
   <input class="search" id="search" type="search" style="display:none">
   <div id="content"><div class="loading"><div class="spinner"></div>رانا نجيبوا البيانات…</div></div>
 </main>
-<div id="visitorCount" style="display:none;text-align:center;padding:14px 10px 90px;color:var(--muted,#5d6873);font-size:14px"></div>
 <button class="fab" id="fab" type="button" style="display:none">+ زيد جديد</button>
 <div class="modal-bg" id="modalBg"><div class="modal"><h2 id="modalTitle"></h2><div id="formFields"></div>
 <div class="actions"><button class="btn btn-save" id="saveBtn" type="button">سجّل</button>
@@ -7586,7 +7593,7 @@ $('fontBtn').addEventListener('click', function () {
 });
 
 /** عدّاد الزوار: id محلي في التيليفون، الخادم يهشّمو ويعدّ الزيارات
- *  والزوار الفريدين (اليوم والمجموع). يبان في أسفل مصلحة الزبائن. */
+ *  والزوار الفريدين (اليوم والمجموع). يبان من الفوق في خانة صغيرة واضحة في مصلحة الزبائن. */
 function hbCountVisit() {
   try {
     var id = localStorage.getItem('hb-visitor-id');
@@ -7596,7 +7603,7 @@ function hbCountVisit() {
     }
     clientRun('clientVisit', [{ id: id }], function (res) {
       var el = $('visitorCount');
-      if (el && res) { el.style.display = 'block'; el.textContent = '👀 زارونا ' + fmtNum(res.totalUnique) +
+      if (el && res) { el.className = 'visitor-top show'; el.textContent = '👀 زارونا ' + fmtNum(res.totalUnique) +
         ' إنسان — اليوم ' + fmtNum(res.todayUnique); }
     }, function () {});
   } catch (e) {}

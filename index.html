@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="HB Cars">
-<title>HB China Cars — مصلحة الزبائن</title><link rel="icon" href="hb-logo.webp"><meta name="description" content="مصلحة زبائن HB China Cars: تتبع سيارتك بـ VIN، عروض الشركة المتوفرة في الصين والأسعار.">
+<title>HB China Cars — مصلحة الزبائن</title><link rel="apple-touch-icon" sizes="180x180" href="hb-icon-180.png"><link rel="icon" type="image/png" sizes="180x180" href="hb-icon-180.png"><meta name="description" content="مصلحة زبائن HB China Cars: تتبع سيارتك بـ VIN، عروض الشركة المتوفرة في الصين والأسعار.">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
@@ -5931,8 +5931,8 @@ function clientAvailDetailHtml(c, wa) {
   var rows = [
     ['الموديل', c.model], ['السنة', c.year], ['الفينيسيون', c.trim],
     ['جديدة / مستعملة', c.kind], ['علبة السرعة', c.gearbox],
-    ['الكيلومترات', clientAvailMileage(c)
-      ? fmtNum(clientAvailMileage(c)) + ' كم' : ''],
+    ['الكيلومترات', c.mileageText || (clientAvailMileage(c)
+      ? fmtNum(clientAvailMileage(c)) + ' كم' : '')],
     ['المحرك', clientAvailEngine(c)],
     ['الحالة', c.note], ['وين راهي', ct('availInChina')],
     ['VIN', c.vin]
@@ -6123,8 +6123,8 @@ function clientWeeklyHtml() {
                  : ct('priceOnRequest')) + '</div>' +
         '<h3>' + esc(title) + '</h3>' +
         '<p class="avail-meta">' + esc([
-          c.year, clientAvailMileage(c)
-            ? fmtNum(clientAvailMileage(c)) + ' كم' : '',
+          c.year, c.mileageText || (clientAvailMileage(c)
+            ? fmtNum(clientAvailMileage(c)) + ' كم' : ''),
           clientAvailEngine(c), c.gearbox, c.kind
         ].filter(Boolean).join(' • ')) + '</p>' +
         '<span class="client-badge">📍 ' + ct('availInChina') + '</span>' +

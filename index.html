@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#003060">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -872,6 +872,180 @@
     body .client-tabs-7 button:last-child{grid-column:auto}
     body .client-tabs button{min-height:56px;font-size:15.5px}
   }
+
+  /* ===== الثام: ألوان لوغو HB China Cars (أحمر HB + أزرق China Cars + أسود + كريمي) ===== */
+  :root{
+    --brand:#003060; --brand2:#c82020; --gold:#c82020; --gold-light:#003060;
+    --ink:#16222e; --muted:#5d6873; --line:#e0d8c8; --soft:#f3ede0;
+    --lux-bg:#f6f0e4; --lux-card:#ffffff; --lux-card2:#f3ede0; --lux-input:#ffffff;
+    --lux-border:#e0d8c8; --lux-shadow:0 8px 24px rgba(0,48,96,.10);
+    --hb-red:#c82020; --hb-navy:#003060; --hb-cream:#f6f0e4;
+  }
+  html{background:var(--hb-cream)}
+  body,body.dark{
+    background:radial-gradient(120% 520px at 50% -120px,rgba(200,32,32,.08),transparent 62%),
+      linear-gradient(180deg,#faf5ea 0%,#f6f0e4 42%,#efe7d7 100%);
+    color:var(--ink);
+  }
+  body ::selection{background:var(--hb-red);color:#fff}
+  body header,body.dark header{
+    background:linear-gradient(135deg,#003060 0%,#00244a 58%,#0a3a66 100%);
+    color:#fff;border-bottom:3px solid var(--hb-red);
+    box-shadow:0 10px 28px rgba(0,48,96,.28);
+  }
+  body .brand h1{color:#fff}
+  body .brand-sub,body header .who{color:#d7e3f0}
+  body .brand-logo{border:2px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+  body .brand-mark{background:linear-gradient(145deg,#e23a2e,var(--hb-red));color:#fff}
+  body .head-btns button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+  body .card,body.dark .card,body .stat,body.dark .stat,body .quick,body.dark .quick,
+  body .menu-item,body.dark .menu-item,body details.help,body.dark details.help,
+  body .car-tile,body.dark .car-tile,body .car-detail-card,body.dark .car-detail-card,
+  body .modern-card,body .queue-item,body .protection-item,body.dark .protection-item,
+  body .check-item,body.dark .check-item,body .compare-pick,body.dark .compare-pick,
+  body .compare-cell,body.dark .compare-cell{
+    background:#ffffff;color:var(--ink);border:1px solid var(--lux-border);box-shadow:var(--lux-shadow);
+  }
+  body .card h2,body.dark .card h2,body .row-title,body.dark .row-title,
+  body .section-title,body.dark .section-title,body .page-head h2,body.dark .page-head h2,
+  body .stat .num,body.dark .stat .num,body .quick b,body.dark .quick b,
+  body .menu-item b,body.dark .menu-item b,body .empty-card h3,body .streak .days,body.dark .streak .days,
+  body details.help summary,body.dark details.help summary,body .modal h2,body.dark .modal h2,
+  body .car-detail-card h3,body.dark .car-detail-card h3,body .modern-card h2,
+  body .protection-item b,body.dark .protection-item b,body .check-item b,body.dark .check-item b,
+  body .compare-pick b,body.dark .compare-pick b,body .fiche-sheet h2,body .market-verdict,
+  body .scan-box h3,body .cus-search-item,body .car-tile-name,body.dark .car-tile-name{
+    color:var(--hb-navy);
+  }
+  body .page-head p,body.dark .page-head p,body .stat .label,body.dark .stat .label,
+  body .quick span,body.dark .quick span,body .menu-item span,body.dark .menu-item span,
+  body .kv .k,body.dark .kv .k,body .row-sub,body.dark .row-sub,body .empty,body.dark .empty,
+  body .loading,body .hint,body .field .field-help,body .empty-card p,
+  body details.help p,body.dark details.help p,body details.help li,body.dark details.help li,
+  body .car-tile-customs,body .protection-item small,body .check-item small,
+  body .compare-pick small,body .fiche-sheet .kv .k,body .client-stage,body .stage-step{
+    color:var(--muted);
+  }
+  body .kv,body.dark .kv,body .phrase,body .client-msg,body .fiche-table .kv,body .fiche-sheet .kv{border-bottom-color:#ece4d3}
+  body .kv .v,body .fiche-sheet .kv .v{color:var(--ink)}
+  body .quick .qicon,body .menu-item .qicon{background:#eaf0f7;color:var(--hb-navy);border:1px solid #d3deeb}
+  body .quick.primary,body.dark .quick.primary{background:linear-gradient(145deg,#e23a2e,var(--hb-red));color:#fff;border-color:rgba(255,255,255,.25)}
+  body .quick.primary b,body.dark .quick.primary b{color:#fff}
+  body .quick.primary span{color:#ffe3df}
+  body .quick.primary .qicon{background:rgba(255,255,255,.25);color:#fff;border-color:rgba(255,255,255,.35)}
+  body .hero{background:radial-gradient(90% 130% at 85% 0%,rgba(200,32,32,.35),transparent 55%),
+      linear-gradient(145deg,#0a3a66,#00244a 68%);color:#fff;border:1px solid #0a3a66;box-shadow:var(--lux-shadow)}
+  body .hero:after{border-color:rgba(255,255,255,.18)}
+  body .hero h2{color:#fff} body .hero p{color:#d7e3f0}
+  body .priority{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
+  body .priority button,body .btn-save,body .fab,body .faq-ok-btn,body .undo-bar button,
+  body .btn-edit,body .tool-btn,body .attach-btn{
+    background:linear-gradient(145deg,#e23a2e,var(--hb-red));color:#fff;
+  }
+  body .fab{box-shadow:0 10px 26px rgba(200,32,32,.38)}
+  body .tip-card,body.dark .tip-card{background:#fdf3e3;border-color:#ecd9ae;color:var(--ink)}
+  body .search,body.dark .search,body .tool-input,body.dark .tool-input,
+  body .field input,body.dark .field input,body .field select,body.dark .field select,
+  body .field textarea,body.dark .field textarea{
+    background:#fff;color:var(--ink);border-color:#c9d3df;color-scheme:light;
+  }
+  body input::placeholder,body textarea::placeholder{color:#8a949e;opacity:1}
+  body .field input:disabled{background:#f3ede0;color:#8a949e}
+  body .field label,body.dark .field label,body .client-login label,body .client-car label{color:var(--hb-navy)}
+  body .field input.invalid,body .field select.invalid,body .field textarea.invalid{background:#fff5f4;border-color:#e06a61}
+  body .form-intro,body.dark .form-intro{background:var(--soft);color:#33475c;border:1px solid var(--lux-border)}
+  body .modal-bg{background:rgba(0,36,74,.55)}
+  body .modal,body.dark .modal{background:#fff;color:var(--ink);border:1px solid var(--lux-border);box-shadow:0 -18px 55px rgba(0,48,96,.30)}
+  body .tool-btn.alt{background:#eaf0f7;color:var(--hb-navy);border:1px solid #d3deeb}
+  body .btn-cancel{background:#f3ede0;color:var(--ink);border:1px solid var(--lux-border)}
+  body .btn-del{background:#fdecea;color:#a11b1b;border:1px solid rgba(200,32,32,.30)}
+  body .copy-btn{background:#eaf0f7;color:var(--hb-navy);border:1px solid #d3deeb}
+  body a.doc-link,body.dark a.doc-link{color:var(--hb-navy)}
+  body .progress{background:#ece4d3}
+  body .progress>div{background:linear-gradient(90deg,var(--hb-navy),var(--hb-red))}
+  body .spinner{border-color:#e0d8c8;border-top-color:var(--hb-red)}
+  body .toast,body .undo-bar{background:var(--hb-navy);color:#fff;border:1px solid #0a3a66;box-shadow:0 14px 34px rgba(0,48,96,.35)}
+  body .undo-bar button.close{background:transparent;color:#fff}
+  body .error,body .alert-danger{background:#fdecea;color:#7c1414;border-color:#e5a49e}
+  body .alert-warn,body .vin-warning{background:#fdf3e3;color:#7a5410;border-color:#ecd9ae}
+  body .alert-ok,body .drop-banner{background:#e6f4ea;color:#14532d;border-color:#9fd3ae}
+  body .compare-up,body .vin-ok{color:#137333}
+  body .compare-down,body .required{color:var(--hb-red)}
+  body .bottom-nav,body.dark .bottom-nav{background:rgba(255,255,255,.97);border-top:1px solid var(--lux-border);box-shadow:0 -10px 30px rgba(0,48,96,.14)}
+  body .bottom-nav button,body.dark .bottom-nav button{color:#5d6873}
+  body .bottom-nav button.active,body.dark .bottom-nav button.active{background:#eaf0f7;color:var(--hb-navy);box-shadow:inset 0 -3px 0 var(--hb-red)}
+  body .chips button,body.dark .chips button,body .client-lang button,body.dark .client-lang button,
+  body .client-tabs button,body.dark .client-tabs button{
+    background:#fff;color:var(--hb-navy);border-color:#d3deeb;
+  }
+  body .chips button.active,body.dark .chips button.active,
+  body .client-lang button.active,body.dark .client-lang button.active,
+  body .client-tabs button.active,body.dark .client-tabs button.active{
+    background:linear-gradient(145deg,#0a3a66,var(--hb-navy));color:#fff;border-color:var(--hb-navy);
+  }
+  body .attach-box,body.dark .attach-box{background:#fdfaf3;border-color:rgba(0,48,96,.35)}
+  body .attach-btn.alt,body.dark .attach-btn.alt{background:#eaf0f7;color:var(--hb-navy);border-color:#d3deeb}
+  body .attach-thumb{color:var(--hb-navy)}
+  body .attach-thumb img{border-color:var(--lux-border);background:#fff}
+  body .attach-thumb .attach-file{background:#eaf0f7;color:var(--hb-navy)}
+  body .client-account-bar,body.dark .client-account-bar{background:var(--soft);color:var(--ink);border:1px solid var(--lux-border)}
+  body .client-account-bar button,body.dark .client-account-bar button{background:#fff;color:var(--hb-navy);border-color:#d3deeb}
+  body .faq-chat,body.dark .faq-chat{background:#fdfaf3;border:1px solid var(--lux-border)}
+  body .faq-bubble-question{background:linear-gradient(145deg,#0a3a66,var(--hb-navy));color:#fff}
+  body .faq-bubble-answer,body.dark .faq-bubble-answer{background:#fff;color:var(--ink);border-color:var(--lux-border)}
+  body .faq-bubble-answer b,body.dark .faq-bubble-answer b{color:var(--hb-navy)}
+  body .faq-bubble-unknown,body.dark .faq-bubble-unknown{background:#fdf3e3;border-color:#ecd9ae;color:#7a5410}
+  body .faq-typing{color:var(--muted)}
+  body .client-stage span{background:#ece4d3;color:#5d6873}
+  body .client-stage.done{color:#137333} body .client-stage.done span{background:#1d6b3a;color:#fff}
+  body .client-stage.now{color:var(--hb-red)}
+  body .client-stage.now span{background:var(--hb-red);color:#fff;box-shadow:0 0 0 4px rgba(200,32,32,.20)}
+  body .stage-step.current{color:var(--hb-red);border-bottom-color:var(--hb-red)}
+  body .client-countdown{background:linear-gradient(145deg,#0a3a66,#00244a);border:1px solid #0a3a66;color:#fff}
+  body .client-countdown b{color:#ffb3ab}
+  body .client-route,body.dark .client-route,body .client-compare-col,body.dark .client-compare-col,
+  body .client-reply,body.dark .client-reply{background:var(--soft);color:var(--ink);border:1px solid var(--lux-border)}
+  body .client-radio,body .client-check{background:#fff;color:var(--ink);border-color:#d3deeb}
+  body .client-check.done{background:#e6f4ea;border-color:#9fd3ae}
+  body .client-badge{background:#eaf0f7;color:var(--hb-navy);border:1px solid #d3deeb}
+  body .client-badge.drop{background:#e6f4ea;color:#14532d;border-color:#9fd3ae}
+  body .client-badge.warn{background:#fdf3e3;color:#7a5410;border-color:#ecd9ae}
+  body .client-stars button{color:var(--hb-red)}
+  body .client-sign{background:#fff;border-color:var(--hb-navy)}
+  body .car-tile-photo,body .car-hero,body .compare-pick .no-photo{
+    background:radial-gradient(90% 120% at 80% 0%,rgba(200,32,32,.16),transparent 55%),
+      linear-gradient(145deg,#eaf0f7,#f6f0e4 72%);
+  }
+  body .car-tile-price,body.dark .car-tile-price{color:var(--hb-red)}
+  body .car-tile-price s{color:#8a949e}
+  .cus-search-item{background:#fff;color:var(--hb-navy);border-color:#d3deeb}
+  body .car-tile-cta{color:#33475c}
+  body .car-tile-customs b{color:var(--hb-navy)}
+  body .car-fav{background:rgba(255,255,255,.9);color:var(--hb-red);border:1px solid var(--lux-border)}
+  body .car-back,body.dark .car-back{background:#fff;color:var(--hb-navy);border-color:#d3deeb}
+  body .car-hero{box-shadow:0 20px 44px rgba(0,48,96,.20);border:1px solid var(--lux-border)}
+  body .car-hero-title .gold-line{background:linear-gradient(90deg,var(--hb-red),#e23a2e)}
+  body .car-big-price,body.dark .car-big-price{color:var(--ink)}
+  body .car-big-price b,body.dark .car-big-price b{color:var(--hb-red)}
+  body .color-swatch .dot{border-color:rgba(0,48,96,.30)}
+  body .color-swatch.sel .dot,body.dark .color-swatch.sel .dot{
+    border-color:var(--hb-red);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--hb-red),inset 0 -8px 14px rgba(0,0,0,.22),inset 0 6px 10px rgba(255,255,255,.45);
+  }
+  body .color-swatch small,body.dark .color-swatch small{color:var(--muted)}
+  body .color-swatch.sel small,body.dark .color-swatch.sel small{color:var(--hb-navy)}
+  body .fiche-overlay{background:rgba(0,36,74,.60)}
+  body .fiche-sheet{background:#fff;color:var(--ink);border:1px solid var(--lux-border);box-shadow:0 24px 60px rgba(0,48,96,.30)}
+  body .compare-pick:active{border-color:var(--hb-red)}
+  body .compare-cell.head{background:#eaf0f7;color:var(--hb-navy);border-color:#d3deeb}
+  body .compare-cell.label,body.dark .compare-cell.label{color:var(--muted)}
+  body .compare-cell.win,body.dark .compare-cell.win{background:#e6f4ea;color:#14532d;box-shadow:inset 0 0 0 2px #2f7a4a}
+  body .compare-advice,body.dark .compare-advice{background:linear-gradient(160deg,#eaf0f7,#fff);border-color:#d3deeb;color:var(--ink)}
+  body .compare-advice h3,body.dark .compare-advice h3{color:var(--hb-navy)}
+  body .best-deal{border:2px solid var(--hb-red)!important;background:linear-gradient(160deg,#fff5f4,#fff)!important}
+  body .new-order-banner{border:3px solid var(--hb-red);background:linear-gradient(160deg,#fff5f4,#fff);box-shadow:0 10px 30px rgba(200,32,32,.18)}
+  body button:focus-visible,body a:focus-visible,body input:focus-visible,
+  body select:focus-visible,body textarea:focus-visible,body summary:focus-visible{outline-color:var(--hb-red)}
+
 </style>
 </head>
 <body>
@@ -895,7 +1069,7 @@
   <input class="search" id="search" type="search" style="display:none">
   <div id="content"><div class="loading"><div class="spinner"></div>رانا نجيبوا البيانات…</div></div>
 </main>
-<div id="visitorCount" style="display:none;text-align:center;padding:14px 10px 90px;color:var(--muted,#b8ab8a);font-size:14px"></div>
+<div id="visitorCount" style="display:none;text-align:center;padding:14px 10px 90px;color:var(--muted,#5d6873);font-size:14px"></div>
 <button class="fab" id="fab" type="button" style="display:none">+ زيد جديد</button>
 <div class="modal-bg" id="modalBg"><div class="modal"><h2 id="modalTitle"></h2><div id="formFields"></div>
 <div class="actions"><button class="btn btn-save" id="saveBtn" type="button">سجّل</button>
@@ -1000,7 +1174,7 @@ function celebrate(msg) {
   t.classList.add('celebrate-pop');
   var box = document.createElement('div');
   box.className = 'confetti';
-  var colors = ['#d4af37', '#f3d97b', '#ffffff', '#8a6d1f'];
+  var colors = ['#c82020', '#003060', '#ffffff', '#8a8f94'];
   for (var i = 0; i < 26; i++) {
     var bit = document.createElement('i');
     bit.style.right = (Math.random() * 100) + '%';
@@ -4852,12 +5026,12 @@ function clientWorkHoursHtml() {
     ? ct('workOpenNow') + ' · ' + ct('workClosesAt') + ' ' + st.close + ':00'
     : ct('workClosedNow') + ' · ' + (st.friday ? ct('workFridayClosed') : ct('workOpensAt'));
   function line(txt, active) {
-    return '<div style="' + (active ? 'color:#e8c766;font-weight:700' : 'opacity:.75') +
+    return '<div style="' + (active ? 'color:#003060;font-weight:700' : 'opacity:.75') +
       '">' + (active ? '▸ ' : '') + txt + '</div>';
   }
   return '<div style="border:1px solid rgba(232,199,102,.45);border-radius:12px;' +
-    'padding:10px 12px;margin:10px 0;background:rgba(232,199,102,.07)">' +
-    '<div style="font-weight:800;color:#e8c766">' + ct('workHours') + '</div>' +
+    'padding:10px 12px;margin:10px 0;background:rgba(0,48,96,.06)">' +
+    '<div style="font-weight:800;color:#003060">' + ct('workHours') + '</div>' +
     '<div style="font-weight:700;margin:4px 0">' + status + '</div>' +
     line(ct('workWinter'), !st.summer) + line(ct('workSummer'), st.summer) +
     '<div style="opacity:.85">' + ct('workDays') + '</div></div>';

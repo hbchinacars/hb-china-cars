@@ -2906,12 +2906,23 @@ function alcesEstimate(invoiceDzd, rate, variant, portTrans) {
     return list.reduce(function (a, p) { return a + p.amount; }, 0);
   };
   var tvn = tvnForVariant(variant);
-  var dutiesNew = sum(newParts) + (tvn || 0);
-  var dutiesUsed = sum(usedParts);
+  var rightsNew = sum(newParts);
+  var rightsUsed = sum(usedParts);
+  var dutiesNew = rightsNew + (tvn || 0);
+  var dutiesUsed = rightsUsed;
   var port = Math.max(portTrans || 0, 0);
+  /* Abdou 2026-12-20 22:02: المجموع بالتقريب بالمصاريف كامل:
+   * مصاريف 20 حتى 30 مليون (200,000–300,000 دج) — عبدو: المستعملة توصل حتى 50 تتزاد
+   * للجديدة والمستعملة، والضريبة للجديدة برك. */
+  var expMin = 200000, expMax = 300000;
   return { value: Math.round(value), rates: r, variant: variant,
     newParts: newParts, usedParts: usedParts,
+    rightsNew: rightsNew, rightsUsed: rightsUsed,
     dutiesNew: dutiesNew, dutiesUsed: dutiesUsed, tvn: tvn,
+    expensesMin: expMin, expensesMax: expMax,
+    totalNewMin: dutiesNew + expMin, totalNewMax: dutiesNew + expMax,
+    totalUsedMin: dutiesUsed + expMin,
+    totalUsedMax: dutiesUsed + expMax,
     totalNew: dutiesNew + port, totalUsed: dutiesUsed + port,
     portTrans: port };
 }
@@ -2981,7 +2992,7 @@ var CLIENT_T = {
     showAll: 'بين السيارات كامل', customsCalc: '🧮 حاسبة الجمركة (تقدير برك)',
     customsValue: 'قيمة السيارة للجمركة (دج)', newCar: 'جديدة', usedCar: 'مستعملة',
     customsEst: 'الجمركة التقديرية',
-    customsNote: 'هادا تقدير برك للجمركة تاع الجمارك: الدقيقة تتحسب في محاكاة ALCES الرسمية. الفريق يؤكدلك المبلغ قبل أي التزام.',
+    customsNote: 'هادا تقدير بالتقريب بالمصاريف كامل: الدقيقة تتحسب في محاكاة ALCES الرسمية. الفريق يؤكدلك المبلغ قبل أي التزام.',
     alcesBtn: '🛃 احسب الجمركة في ALCES',
     alcesNoAccount: 'بلا كونت، المحاكاة تخدم وحدها. تقدر تعرف وحدك شحال بالتقريب طيحلك.',
     alcesSteps: '1) اختار جديدة ولا مستعملة · 2) حط مبلغ الفاتورة والعملة · 3) خانة الشحن (Fret) خليها فارغة، الشحن ماعندو مادخلو في الجمركة · 4) اختار كود السيارة من القائمة (عدسة البحث) · 5) اضغط «احسب» وانسخ النتيجة هنا',
@@ -2996,6 +3007,8 @@ var CLIENT_T = {
     cusRateDate: 'بتاريخ', cusRateChanges: 'يتبدل، تأكد منو في ALCES',
     cusValue: 'القيمة الجمركية', cusDutiesNew: 'جمركة جديدة',
     cusDutiesUsed: 'جمركة مستعملة أقل من 3 سنوات', cusDetails: 'التفاصيل', cusTvn: 'ضريبة السيارة الجديدة',
+    cusTotalNew: 'جمركة جديدة بالمصاريف كامل بالتقريب', cusTotalUsed: 'جمركة مستعملة أقل من 3 سنوات بالمصاريف كامل بالتقريب',
+    cusRights: 'حقوق الجمارك', cusExpenses: 'المصاريف', cusTotalApprox: 'المجموع بالتقريب',
     cusTvnVerify: 'ضريبة السيارة الجديدة مازال تتحقق (السعة/الكهربائية) — ما دخلتش في المجموع',
     cusSrcCatalog: 'السعر من كتالوج HB China Cars، تقدر تبدلو',
     cusSrcCn: 'السعر أحسن سعر سيارة جديدة لقيناه في السوق الصينية، تقدر تبدلو',
@@ -3063,13 +3076,13 @@ var CLIENT_T = {
     customsCalc: '🧮 Estimateur de dédouanement (estimation)',
     customsValue: 'Valeur de la voiture (DZD)', newCar: 'Neuve', usedCar: 'Occasion',
     customsEst: 'Dédouanement estimé',
-    customsNote: "Estimation des droits de douane seulement: le montant exact se calcule sur la simulation officielle ALCES. L'équipe confirme avant tout engagement.",
+    customsNote: "Estimation approximative tous frais compris: le montant exact se calcule sur la simulation officielle ALCES. L'équipe confirme avant tout engagement.",
     alcesBtn: '🛃 Calculer sur ALCES',
     alcesNoAccount: 'Sans compte, la simulation fonctionne directement. Estimez vous-même le coût approximatif.',
     alcesSteps: "1) Neuve ou occasion · 2) Montant de la facture et devise · 3) Laissez le Fret vide, le transport ne compte pas dans les droits · 4) Code du véhicule dans la liste (loupe) · 5) Cliquez « Calculer » et copiez le résultat ici",
     alcesResult: 'Résultat ALCES (DZD) — ex. 29000000',
     alcesTotalApprox: 'Droits approximatifs',
-    alcesApproxNote: "Approximation des droits seulement, le montant exact est sur la simulation officielle ALCES. L'équipe confirme avant tout engagement.",
+    alcesApproxNote: "Approximation tous frais compris, le montant exact est sur la simulation officielle ALCES. L'équipe confirme avant tout engagement.",
     cusSearchTitle: '🔎 Cherchez votre voiture et estimez ses droits',
     cusSearchPh: 'Nom de la voiture… ex. MG5 ou Coolray',
     cusSearchHint: 'Écrivez le nom puis choisissez dans la liste: estimation des droits de douane, neuve et occasion, depuis notre base de voitures, méthode ALCES.',
@@ -3078,6 +3091,8 @@ var CLIENT_T = {
     cusRateDate: 'au', cusRateChanges: 'il change, vérifiez sur ALCES',
     cusValue: 'Valeur en douane', cusDutiesNew: 'Droits neuf',
     cusDutiesUsed: 'Droits occasion moins de 3 ans', cusDetails: 'Détails', cusTvn: 'Taxe véhicule neuf',
+    cusTotalNew: 'Dédouanement neuf, tous frais, approximatif', cusTotalUsed: 'Dédouanement occasion moins de 3 ans, tous frais, approximatif',
+    cusRights: 'Droits de douane', cusExpenses: 'Frais', cusTotalApprox: 'Total approximatif',
     cusTvnVerify: 'Taxe véhicule neuf à vérifier (cylindrée/électrique) — non incluse dans le total',
     cusSrcCatalog: 'Prix du catalogue HB China Cars, modifiable',
     cusSrcCn: 'Meilleur prix voiture neuve trouvé sur le marché chinois, modifiable',
@@ -3147,13 +3162,13 @@ var CLIENT_T = {
     customsCalc: '🧮 Customs calculator (estimate only)',
     customsValue: 'Car value for customs (DZD)', newCar: 'New', usedCar: 'Used',
     customsEst: 'Estimated customs',
-    customsNote: 'Estimate of customs duties only: the exact amount is calculated on the official ALCES simulation. The team confirms before any commitment.',
+    customsNote: 'Approximate estimate including all expenses: the exact amount is calculated on the official ALCES simulation. The team confirms before any commitment.',
     alcesBtn: '🛃 Calculate customs on ALCES',
     alcesNoAccount: 'No account needed, the simulation works directly. Estimate the approximate cost yourself.',
     alcesSteps: '1) New or used · 2) Invoice amount and currency · 3) Leave Freight empty, shipping does not count in customs · 4) Pick the vehicle code from the list (magnifier) · 5) Click “Calculate” and copy the result here',
     alcesResult: 'ALCES result (DZD) — e.g. 29000000',
     alcesTotalApprox: 'Approximate duties',
-    alcesApproxNote: 'Approximate duties only, the exact amount is on the official ALCES simulation. The team confirms before any commitment.',
+    alcesApproxNote: 'Approximate total including expenses, the exact amount is on the official ALCES simulation. The team confirms before any commitment.',
     cusSearchTitle: '🔎 Search your car and estimate its customs',
     cusSearchPh: 'Car name… e.g. MG5 or Coolray',
     cusSearchHint: 'Type the car name and pick it from the list: approximate customs duties, new and used, from our car database using the ALCES method.',
@@ -3162,6 +3177,8 @@ var CLIENT_T = {
     cusRateDate: 'as of', cusRateChanges: 'it changes, check on ALCES',
     cusValue: 'Customs value', cusDutiesNew: 'New-car duties',
     cusDutiesUsed: 'Used under 3 years duties', cusDetails: 'Details', cusTvn: 'New-car tax',
+    cusTotalNew: 'New-car customs, all expenses, approximate', cusTotalUsed: 'Used under 3 years customs, all expenses, approximate',
+    cusRights: 'Customs duties', cusExpenses: 'Expenses', cusTotalApprox: 'Approximate total',
     cusTvnVerify: 'New-car tax still to verify (engine size/electric) — not included in the total',
     cusSrcCatalog: 'Price from HB China Cars catalog, editable',
     cusSrcCn: 'Best new-car price found on the Chinese market, editable',
@@ -7268,10 +7285,12 @@ function clientCustomsEstOutHtml(model, invoice, currency, rate) {
       }).join('');
     }
     return '<div class="alert alert-warn">' +
-      '<div style="' + big + '">' + ct('cusDutiesNew') + ': ' +
-      fmtNum(est.dutiesNew) + ' DZD</div>' +
-      '<div style="' + big + '">' + ct('cusDutiesUsed') + ': ' +
-      fmtNum(est.dutiesUsed) + ' DZD</div>' +
+      '<div style="' + big + '">' + ct('cusTotalNew') + ': ' +
+      fmtNum(est.totalNewMin) + ' – ' + fmtNum(est.totalNewMax) +
+      ' DZD</div>' +
+      '<div style="' + big + '">' + ct('cusTotalUsed') + ': ' +
+      fmtNum(est.totalUsedMin) + ' – ' + fmtNum(est.totalUsedMax) +
+      ' DZD</div>' +
       (v.cc > 1800 ? '<div>' + ct('cusOver1800') + '</div>' : '') +
       (est.tvn == null
         ? '<div>⚠️ ' + ct('cusTvnVerify') + '</div>' : '') +
@@ -7282,11 +7301,23 @@ function clientCustomsEstOutHtml(model, invoice, currency, rate) {
       ct('cusHs') + ': ' +
       (est.rates.hs ? est.rates.hs : ct('cusVerify')) + '<br>' +
       ct('cusValue') + ': ' + fmtNum(est.value) + ' DZD<br>' +
-      ct('cusDutiesNew') + ':<br>' + partLines(est.newParts) +
+      ct('cusDutiesNew') + ':<br>' +
+      ct('cusRights') + ': ' + fmtNum(est.rightsNew) + ' DZD<br>' +
+      partLines(est.newParts) +
       (est.tvn != null
         ? ct('cusTvn') + ': ' + fmtNum(est.tvn) + ' DZD<br>'
         : ct('cusTvn') + ': ' + ct('cusVerify') + '<br>') +
-      ct('cusDutiesUsed') + ':<br>' + partLines(est.usedParts) +
+      ct('cusExpenses') + ': ' + fmtNum(est.expensesMin) + ' – ' +
+      fmtNum(est.expensesMax) + ' DZD<br>' +
+      ct('cusTotalApprox') + ': ' + fmtNum(est.totalNewMin) + ' – ' +
+      fmtNum(est.totalNewMax) + ' DZD<br>' +
+      ct('cusDutiesUsed') + ':<br>' +
+      ct('cusRights') + ': ' + fmtNum(est.rightsUsed) + ' DZD<br>' +
+      partLines(est.usedParts) +
+      ct('cusExpenses') + ': ' + fmtNum(est.expensesMin) + ' – ' +
+      fmtNum(est.expensesMax) + ' DZD<br>' +
+      ct('cusTotalApprox') + ': ' + fmtNum(est.totalUsedMin) + ' – ' +
+      fmtNum(est.totalUsedMax) + ' DZD<br>' +
       '</div></details></div>';
   }).join('') +
     (info.verifyNote
@@ -7366,8 +7397,10 @@ function clientCustomsGridLine(model) {
   var est = alcesEstimate(cv.valueDzd, d.rate, info.variants[0], 0);
   if (!est) return '';
   return '<div class="car-tile-customs">' + ct('cusGrid') + ':<br>' +
-    ct('newCar') + ' <b>' + fmtNum(est.dutiesNew) + ' DZD</b> · ' +
-    ct('usedCar') + ' <b>' + fmtNum(est.dutiesUsed) + ' DZD</b></div>';
+    ct('newCar') + ' <b>' + fmtNum(est.totalNewMin) + ' – ' +
+    fmtNum(est.totalNewMax) + ' DZD</b> · ' +
+    ct('usedCar') + ' <b>' + fmtNum(est.totalUsedMin) + ' – ' +
+    fmtNum(est.totalUsedMax) + ' DZD</b></div>';
 }
 /** عند الشركاء: نفس الحساب لأي موديل، الفاتورة تعمّر من أحسن
  *  سعر في السوق الصينية وتتبدل بيدك. */
@@ -7392,7 +7425,7 @@ function partnerCustomsEstHtml() {
   return '<p class="hint">🛃 جمركة كل موديل بالتقريب بطريقة ALCES: ' +
     'الأعلى بين الفاتورة والقيمة المرجعية FOB (Autres pays = الصين) بصرف ALCES الرسمي (الشحن ما يدخلش في الجمركة)، DD + CS 3% + ' +
     'TIC فوق 1800 + TVA 19%، مستعملة أقل من 3 سنوات بالتخفيض، ' +
-    'تقدير حقوق الجمارك برك، الدقيقة في ALCES.</p>' +
+    'المجموع بالتقريب بالمصاريف كامل (مصاريف 20 حتى 30 مليون، والضريبة للجديدة برك)، الدقيقة في ALCES.</p>' +
     '<label>الموديل</label><select class="tool-input" id="estModel" ' +
     'onchange="partnerCustomsEstPrefill()">' +
     models.map(function (model) {
@@ -7471,11 +7504,12 @@ function partnerCustomsEstCalc() {
       }).join('');
     }
     return '<div class="alert alert-warn">' +
-      '<div style="' + big + '">جمركة جديدة: ' +
-      fmtNum(est.dutiesNew) + ' دج</div>' +
-      '<div style="' + big + '">جمركة مستعملة أقل من 3 سنوات: ' +
-      fmtNum(est.dutiesUsed) + ' دج</div>' +
-      '<div>حقوق الجمارك برك، بلا بور ولا ترانزيتار.</div>' +
+      '<div style="' + big + '">جمركة جديدة بالمصاريف كامل بالتقريب: ' +
+      fmtNum(est.totalNewMin) + ' – ' + fmtNum(est.totalNewMax) +
+      ' دج</div>' +
+      '<div style="' + big + '">جمركة مستعملة أقل من 3 سنوات ' +
+      'بالمصاريف كامل بالتقريب: ' + fmtNum(est.totalUsedMin) +
+      ' – ' + fmtNum(est.totalUsedMax) + ' دج</div>' +
       (v.cc > 1800
         ? '<div>⚠️ فوق 1800 سم³ الجمركة تقفز بزاف (TIC 60%).</div>'
         : '') +
@@ -7496,12 +7530,23 @@ function partnerCustomsEstCalc() {
         ', 2025<br>' + (cv.refApplied
           ? 'تحسبت على المرجعية خاطر أعلى من الفاتورة<br>'
           : 'الفاتورة أعلى، تحسبت على الفاتورة<br>') : '') +
-      'جمركة جديدة:<br>' + partLines(est.newParts) +
+      'جمركة جديدة:<br>' +
+      'حقوق الجمارك: ' + fmtNum(est.rightsNew) + ' دج<br>' +
+      partLines(est.newParts) +
       (est.tvn != null
         ? 'ضريبة السيارة الجديدة: ' + fmtNum(est.tvn) + ' دج<br>'
         : 'ضريبة السيارة الجديدة: مازال تتحقق<br>') +
+      'المصاريف: ' + fmtNum(est.expensesMin) + ' – ' +
+      fmtNum(est.expensesMax) + ' دج<br>' +
+      'المجموع بالتقريب: ' + fmtNum(est.totalNewMin) + ' – ' +
+      fmtNum(est.totalNewMax) + ' دج<br>' +
       'جمركة مستعملة أقل من 3 سنوات:<br>' +
+      'حقوق الجمارك: ' + fmtNum(est.rightsUsed) + ' دج<br>' +
       partLines(est.usedParts) +
+      'المصاريف: ' + fmtNum(est.expensesMin) + ' – ' +
+      fmtNum(est.expensesMax) + ' دج<br>' +
+      'المجموع بالتقريب: ' + fmtNum(est.totalUsedMin) + ' – ' +
+      fmtNum(est.totalUsedMax) + ' دج<br>' +
       '</div></details></div>';
   }).join('') +
     (info.verifyNote

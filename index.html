@@ -6131,9 +6131,16 @@ function clientAvailDetailHtml(c, wa) {
   return html;
 }
 function clientAvailMileage(c) {
-  if (c.mileage) return Number(c.mileage) || 0;
-  var m = String(c.note || '').match(/عداد\s*([\d,]+)/);
-  return m ? Number(m[1].replace(/,/g, '')) || 0 : 0;
+  var direct = Number(String(c.mileage == null ? '' : c.mileage)
+    .replace(/[^\d.]/g, '')) || 0;
+  if (direct) return direct;
+  var note = String(c.note || '');
+  var m = note.match(/عداد(?:ها|ه)?\s*:?\s*([\d,]{4,})/) ||
+    note.match(/([\d,]{4,})\s*(?:كم|km)/i) ||
+    note.match(/(\d{2,3})\s*ألف\s*(?:كم)?/);
+  if (!m) return 0;
+  var n = Number(m[1].replace(/,/g, '')) || 0;
+  return n && n < 1000 ? n * 1000 : n;
 }
 function clientAvailEngine(c) {
   if (c.engine) return c.engine;

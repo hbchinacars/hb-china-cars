@@ -2418,6 +2418,7 @@ var CAR_ALIASES = {
  'جايكو':'jaecoo','فورتينغ':'forthing','فوتون':'foton','ايسوزو':'isuzu',
  'غولف':'golf','بولو':'polo','تاكوا':'tacqua','ثارو':'tharu',
  'تيكروس':'t-cross','تايرون':'tayron','تيغوان':'tiguan',
+ 'تيروك':'t roc','تي روك':'t roc',
  'ايمغراند':'emgrand','داشينغ':'dashing','جوليون':'jolion',
  'الكهربائية':'كهربائية','كهرباء':'كهربائية','كهربائي':'كهربائية',
  'هيبريد':'هيبريد','هجين':'هيبريد','بنزين':'بنزين','ديزل':'ديزل'
@@ -5994,8 +5995,16 @@ function clientAvailFiltered(cars) {
   var out = cars.map(function (c, i) { return { c: c, i: i }; })
     .filter(function (x) {
       var c = x.c, km = clientAvailMileage(c);
-      if (f.q && (c.model + ' ' + (c.trim || '') + ' ' + (c.year || ''))
-          .toLowerCase().indexOf(f.q.toLowerCase()) === -1) return false;
+      if (f.q) {
+        var hay = carNorm(c.model + ' ' + (c.trim || '') + ' ' +
+          (c.year || '') + ' ' + (c.kind || '') + ' ' +
+          clientAvailEngine(c));
+        hay += ' ' + hay.replace(/ /g, '');
+        var toks = carQueryTokens(f.q);
+        for (var ti = 0; ti < toks.length; ti++) {
+          if (hay.indexOf(toks[ti]) === -1) return false;
+        }
+      }
       if (f.model && c.model !== f.model) return false;
       if (f.year && String(c.year) !== String(f.year)) return false;
       if (f.engine && clientAvailEngine(c) !== f.engine) return false;

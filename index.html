@@ -6175,6 +6175,16 @@ function clientAvailFiltered(cars) {
           (c.year || '') + ' ' + (c.kind || '') + ' ' +
           clientAvailEngine(c));
         hay += ' ' + hay.replace(/ /g, '');
+        // Arabic names of this car into the haystack, so partial
+        // typing (تي / تير / تيرو) matches before the full word.
+        Object.keys(CAR_ALIASES).forEach(function (ar) {
+          var val = carNorm(CAR_ALIASES[ar]).split(' ');
+          var ok = val.every(function (v) {
+            return (' ' + hay + ' ').indexOf(' ' + v + ' ') !== -1 ||
+              hay.indexOf(v) !== -1;
+          });
+          if (ok) hay += ' ' + carNorm(ar);
+        });
         var toks = carQueryTokens(f.q);
         for (var ti = 0; ti < toks.length; ti++) {
           if (hay.indexOf(toks[ti]) === -1) return false;

@@ -895,6 +895,7 @@
   <input class="search" id="search" type="search" style="display:none">
   <div id="content"><div class="loading"><div class="spinner"></div>رانا نجيبوا البيانات…</div></div>
 </main>
+<div id="visitorCount" style="display:none;text-align:center;padding:14px 10px 90px;color:var(--muted,#b8ab8a);font-size:14px"></div>
 <button class="fab" id="fab" type="button" style="display:none">+ زيد جديد</button>
 <div class="modal-bg" id="modalBg"><div class="modal"><h2 id="modalTitle"></h2><div id="formFields"></div>
 <div class="actions"><button class="btn btn-save" id="saveBtn" type="button">سجّل</button>
@@ -7404,8 +7405,26 @@ $('fontBtn').addEventListener('click', function () {
   try { localStorage.setItem('hb-large', document.body.classList.contains('large-font') ? '0' : '1'); } catch (e) {}
   applyPrefs();
 });
+
+/** عدّاد الزوار: id محلي في التيليفون، الخادم يهشّمو ويعدّ الزيارات
+ *  والزوار الفريدين (اليوم والمجموع). يبان في أسفل مصلحة الزبائن. */
+function hbCountVisit() {
+  try {
+    var id = localStorage.getItem('hb-visitor-id');
+    if (!id) {
+      id = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+      localStorage.setItem('hb-visitor-id', id);
+    }
+    clientRun('clientVisit', [{ id: id }], function (res) {
+      var el = $('visitorCount');
+      if (el && res) { el.style.display = 'block'; el.textContent = '👀 زارونا ' + fmtNum(res.totalUnique) +
+        ' إنسان — اليوم ' + fmtNum(res.todayUnique); }
+    }, function () {});
+  } catch (e) {}
+}
 applyPrefs();
 initClientPortal();
+hbCountVisit();
 </script>
 </body>
 </html>

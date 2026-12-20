@@ -7540,10 +7540,7 @@ function clientCustomsEstHtml(model, trim, color) {
     '<p class="hint">' +
     (src.source === 'catalog' ? ct('cusSrcCatalog')
       : src.source === 'ref' ? ct('cusSrcRef')
-      : ct('cusSrcCn') + (src.cn
-        ? ' (' + esc(src.cn.model) + ' ' + esc(src.cn.year) + ' · ' +
-          esc(src.cn.city) + ' · ' + esc(src.cn.source) + ' ' +
-          esc(src.cn.date) + ')' : '')) + '</p>' +
+      : ct('cusSrcCn')) + '</p>' +
     '<label>' + ct('cusInvoice') + '</label>' +
     '<input class="tool-input" id="clEstInvoice" type="number" ' +
     'inputmode="decimal" step="any" value="' + src.amount +

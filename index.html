@@ -6071,6 +6071,43 @@ function clientAvailTouchEnd(e) {
   // السحب لليسار = الصورة الجاية، لليمين = اللي قبلها
   clientAvailGo(dx < 0 ? 1 : -1);
 }
+function clientAvailPhotoOpen() {
+  var cars = (CLIENT.available && CLIENT.available.cars) || [];
+  var c = cars[CLIENT.availDetail];
+  if (!c) return;
+  var photos = clientAvailPhotos(c);
+  if (!photos.length) return;
+  var idx = Math.min(CLIENT.availPhoto || 0, photos.length - 1);
+  var old = document.getElementById('placeLightbox');
+  if (old) old.remove();
+  var box = document.createElement('div');
+  box.id = 'placeLightbox';
+  box.className = 'place-lightbox';
+  box.innerHTML = '<img referrerpolicy="no-referrer" ' +
+    'onerror="clientImgRetry(this)" src="' +
+    esc(clientImgSized(photos[idx], 1600)) + '" alt="">' +
+    '<div style="color:#fff;font-weight:800;margin-top:8px">' +
+    (idx + 1) + ' / ' + photos.length +
+    (photos.length > 1 ? ' — حرّك لليمين ولا لليسار' : '') + '</div>' +
+    '<button class="btn btn-save" type="button">' + ct('photoClose') +
+    '</button>';
+  var startX = null;
+  box.addEventListener('touchstart', function (e) {
+    startX = e.changedTouches[0].clientX;
+  });
+  box.addEventListener('touchend', function (e) {
+    if (startX == null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(dx) < 40 || photos.length < 2) return;
+    clientAvailGo(dx < 0 ? 1 : -1);
+    clientAvailPhotoOpen();
+  });
+  box.addEventListener('click', function (e) {
+    if (e.target === box || e.target.tagName === 'BUTTON') box.remove();
+  });
+  document.body.appendChild(box);
+}
 function clientAvailDetailHtml(c, wa) {
   var title = c.model + (c.trim ? ' ' + c.trim : '') +
     (c.year ? ' ' + c.year : '');
@@ -6088,15 +6125,18 @@ function clientAvailDetailHtml(c, wa) {
       'ontouchstart="clientAvailTouchStart(event)" ' +
       'ontouchend="clientAvailTouchEnd(event)">' +
       '<img loading="eager" decoding="async" referrerpolicy="no-referrer" ' +
+      'style="cursor:zoom-in" title="اضغط باه تكبّر الصورة" ' +
+      'onclick="clientAvailPhotoOpen()" ' +
       'onerror="clientImgRetry(this)" src="' +
-      esc(clientImgSized(photos[idx], 960)) + '" alt="' + esc(title) + '">';
+      esc(clientImgSized(photos[idx], 960)) + '" alt="' + esc(title) + '">' +
+      '<span class="avail-count">' + (idx + 1) + ' / ' + photos.length +
+      '</span>';
     if (photos.length > 1) {
       html += '<button class="avail-nav avail-prev" type="button" ' +
         'aria-label="الصورة اللي قبلها" onclick="clientAvailGo(-1)">›</button>' +
         '<button class="avail-nav avail-next" type="button" ' +
         'aria-label="الصورة الجاية" onclick="clientAvailGo(1)">‹</button>' +
-        '<span class="avail-count">' + (idx + 1) + ' / ' + photos.length +
-        '</span>';
+'';
     }
     html += '</div>';
     if (photos.length > 1) {

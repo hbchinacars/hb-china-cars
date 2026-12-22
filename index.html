@@ -3003,7 +3003,7 @@ var CLIENT_T = {
     signedPhone: 'راك داخل برقم', changeNumber: 'بدّل رقم الهاتف',
     logout: 'بدّل رقم الهاتف', hello: 'مرحبا', stage: 'وين وصلت سيارتك',
     eta: 'الوصول المتوقع', daysLeft: 'بقى', day: 'يوم', arrived: 'وصلت',
-    paid: 'واش سلكت', balance: 'واش بقى عليك', agreed: 'الثمن المتفق',
+    paid: 'واش سلكت', balance: 'واش بقى عليك',
     deposit: 'العربون', lastPayment: 'آخر دفعة', customsBalance: 'مازالك في الجمركة', customsTotal: 'مجموع الجمركة', customsPaid: 'عطيت للجمركة',
     docs: 'الأوراق اللي لازم تجيبهم',
     docsText: 'فوطوكوبي على الباسبور أو كارت ناسيونال (وحدة فيهم برك) + شهادة إقامة، وتقدم للمكتب في العلمة.',
@@ -3086,7 +3086,7 @@ var CLIENT_T = {
     signedPhone: 'Vous êtes entré avec le', changeNumber: 'Changer de numéro',
     logout: 'Changer de numéro', hello: 'Bonjour', stage: 'Où est votre voiture',
     eta: 'Arrivée prévue', daysLeft: 'Reste', day: 'jours', arrived: 'Arrivée',
-    paid: 'Déjà payé', balance: 'Reste à payer', agreed: 'Prix convenu',
+    paid: 'Déjà payé', balance: 'Reste à payer',
     deposit: 'Acompte', lastPayment: 'Dernier paiement',
     customsBalance: 'Reste dédouanement', customsTotal: 'Total dédouanement', customsPaid: 'Payé dédouanement', docs: 'Documents à apporter',
     docsText: "Photocopie du passeport OU de la carte d'identité (un seul) + certificat de résidence, au bureau à El Eulma.",
@@ -3173,7 +3173,7 @@ var CLIENT_T = {
     signedPhone: 'You entered with', changeNumber: 'Change phone number',
     logout: 'Change phone number', hello: 'Hello', stage: 'Where your car is',
     eta: 'Expected arrival', daysLeft: 'Left', day: 'days', arrived: 'Arrived',
-    paid: 'You paid', balance: 'Remaining', agreed: 'Agreed price',
+    paid: 'You paid', balance: 'Remaining',
     deposit: 'Deposit', lastPayment: 'Last payment',
     customsBalance: 'Customs remaining', customsTotal: 'Customs total', customsPaid: 'Customs paid', docs: 'Documents to bring',
     docsText: 'Photocopy of passport OR national ID card (only one) + residence certificate, at our El Eulma office.',
@@ -4360,12 +4360,10 @@ function clientCarHtml(car, idx, share, vinOnly) {
         esc(track.company) + ')</a>' : '') +
       '<p class="hint">' + ct('routeNote') + '</p>';
   }
-  if (!share && !vinOnly && car.agreed != null) {
+  if (!share && !vinOnly && (car.paid != null || car.balance != null)) {
     var pct = car.agreed > 0
       ? Math.min(100, Math.round(100 * (car.paid || 0) / car.agreed)) : 0;
-    html += '<div class="kv"><span class="k">' + ct('agreed') +
-      '</span><span class="v">' + fmtNum(car.agreed) + ' DZD</span></div>' +
-      '<div class="kv"><span class="k">' + ct('paid') +
+    html += '<div class="kv"><span class="k">' + ct('paid') +
       '</span><span class="v">' + fmtNum(car.paid) + ' DZD</span></div>' +
       '<div class="progress"><div style="width:' + pct + '%"></div></div>' +
       '<div class="kv"><span class="k"><b>' + ct('balance') +
@@ -7522,7 +7520,7 @@ function clientCustomsEstHtml(model, trim, color) {
       trimOpts.map(function (o) {
         return '<option value="' + esc(o.trim) + '"' +
           (src && src.trim === o.trim ? ' selected' : '') + '>' +
-          esc(o.trim) + ' — ' + fmtNum(o.usd) + ' USD</option>';
+          esc(o.trim) + '</option>';
       }).join('') + '</select>';
   }
   if (!src) {
@@ -7533,28 +7531,11 @@ function clientCustomsEstHtml(model, trim, color) {
       'text-decoration:none" target="_blank" rel="noopener" href="' +
       esc(d.alcesUrl) + '">' + ct('alcesBtn') + '</a></div>';
   }
+  /* Abdou: الزبون يشوف سطرين بجميع المصاريف برك — بلا سعر
+   * دولار/فاتورة/صرف يبانو. الحساب يبقى بنفس القيم داخليا. */
   html += '<div class="client-price car-big-price">🚗 <b>' +
     esc(model) + (src.trim ? ' — ' + esc(src.trim) : '') +
-    '</b><br>' + ct('priceToday') + ': <b>' +
-    fmtNum(src.amount) + ' ' + src.currency + '</b></div>' +
-    '<p class="hint">' +
-    (src.source === 'catalog' ? ct('cusSrcCatalog')
-      : src.source === 'ref' ? ct('cusSrcRef')
-      : ct('cusSrcCn')) + '</p>' +
-    '<label>' + ct('cusInvoice') + '</label>' +
-    '<input class="tool-input" id="clEstInvoice" type="number" ' +
-    'inputmode="decimal" step="any" value="' + src.amount +
-    '" oninput="this.dataset.edited=1;clientCustomsEstRecalc()">' +
-    '<select class="tool-input" id="clEstCurrency" ' +
-    'onchange="clientCustomsEstRecalc()">' +
-    '<option value="USD"' + (src.currency === 'USD' ? ' selected' : '') +
-    '>USD $</option><option value="DZD"' +
-    (src.currency === 'DZD' ? ' selected' : '') + '>DZD</option></select>' +
-    '<label>' + ct('cusRate') + ' (' + ct('cusRateDate') + ' ' +
-    esc(d.rateDate) + ' — ' + ct('cusRateChanges') + ')</label>' +
-    '<input class="tool-input" id="clEstRate" type="number" ' +
-    'inputmode="decimal" step="any" value="' + d.rate +
-    '" oninput="clientCustomsEstRecalc()">' +
+    '</b></div>' +
     '<div id="clEstOut">' +
     clientCustomsEstOutHtml(model, src.amount, src.currency,
       d.rate) + '</div>' +
@@ -7802,8 +7783,7 @@ function clientCustomsSearchHtml() {
           esc(o.trim) + '\')">' +
           '<span>🚗 ' + esc(m) + ' — ' + esc(o.trim) +
           ' <small>' + carFuelLabel(m) + '</small></span>' +
-          '<span class="cus-search-price">' + fmtNum(o.usd) +
-          ' USD</span></button>';
+          '</button>';
       }).join('');
     }
     var src = clientCustomsSource(m, '', '');
@@ -7811,9 +7791,8 @@ function clientCustomsSearchHtml() {
       'onclick="clientCustomsPick(\'' + esc(m) + '\')">' +
       '<span>🚗 ' + esc(m) + ' <small>' + carFuelLabel(m) +
       '</small></span>' +
-      '<span class="cus-search-price">' +
-      (src ? fmtNum(src.amount) + ' ' + src.currency
-        : ct('cusPending')) + '</span></button>';
+      (src ? '' : '<span class="cus-search-price">' +
+        ct('cusPending') + '</span>') + '</button>';
   }).join('') + '</div>';
 }
 function clientCustomsSearchInput(v) {
@@ -7998,7 +7977,6 @@ function clientPrintFile(idx) {
     kv(ct('eta'), car.eta) +
     (car.daysLeft != null && car.stageIndex < 4
       ? kv('⏳', Math.max(car.daysLeft, 0) + ' ' + ct('day')) : '') +
-    kv(ct('agreed'), car.agreed != null ? fmtNum(car.agreed) + ' DZD' : '') +
     kv(ct('paid'), car.paid != null ? fmtNum(car.paid) + ' DZD' : '') +
     kv(ct('balance'), car.balance != null ? fmtNum(car.balance) + ' DZD' : '') +
     kv(ct('lastPayment'), car.lastPayment) +
